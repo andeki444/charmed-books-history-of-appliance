@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru-RU">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тостер | Charmed Books</title>
+  <link rel="icon" type="image/png" href="./assets/img/icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./assets/main.css">
+  <link rel="stylesheet" href="./assets/household.css">
+  <link rel="stylesheet" href="./assets/14.css">
+  <link rel="stylesheet" href="./assets/ui.css">
+
+  <script>
+    window.addEventListener('load', function () {
+      var loader = document.getElementById('loader');
+      if (loader) loader.remove();
+    });
+  </script>
+
+  <script src="./assets/book-progress.js"></script>
+  <script src="./postMessageHandler.js"></script>
+  <script src="./assets/ui.js"></script>
+</head>
+
+<body>
+
+  <div id="loader">
+    <div class="lds-ring"><div></div><div></div><div></div><div></div></div>
+  </div>
+
+  <main>
+    <section id="content">
+      <div id="textbox">
+        <div class="content-item">
+          <h3>Тостер</h3>
+          <p>Еще в древности заметили, что если подогреть буханку на огне, он снова становится вкусным. Хлеб насаживали на палку и держали над углями. В Средние века в Европе появились специальные металлические рамки на длинной ручке. В них клали ломтик хлеба и держали над очагом.</p>
+          <p>У тостера нет одного изобретателя. В 1893 году в Англии компания Crompton &amp; Company представила первый электрический тостер. Внутри него были нихромовые нити. Нихром — это специальный сплав из двух металлов: никеля и хрома. У него есть важное свойство: если пропустить через него электрический ток, он сильно нагревается, но не плавится. Их поместили между двумя металлическими сетками, чтобы хлеб не касался проводов. Буханку клали внутрь, ждали несколько минут, потом переворачивали и жарили другую сторону.</p>
+          <p>Этот тостер был большим и опасным. Нити раскалялись до шестисот градусов. Если на них падала хлебная крошка, она мгновенно воспламенялась. Тостер часто ставили на деревянный стол, и от жара на столе оставалась черная обожженная отметина. Кроме того, тостер не выключался сам — нужно было вовремя выдернуть вилку из розетки. Многие забывали это сделать, и тостер грел пустой воздух, пока не перегорал.</p>
+          <p>В 1909 году американская компания General Electric выпустила модель D-12. Это был первый тостер с регулировкой температуры. На корпусе появилась ручка, которую можно было повернуть: чем дальше, тем сильнее жар. Но хлеб по-прежнему приходилось переворачивать вручную. Тогда производители придумали тостеры с поворотной решеткой. Хлеб зажимали между двумя сетками, и через минуту решетка сама переворачивалась. Это было удобнее, но механизм часто заедал, и хлеб вываливался.</p>
+          <p>В 1913 году появился первый автоматический тостер, который сам выключался. Его изобрел британец Фрэнк Шейл. Внутри стояли две пластинки из разных металлов. Когда они нагревались, одна пластинка расширялась больше другой, и вся конструкция изгибалась. Она размыкала контакты, и ток отключался. Но этот тостер еще не умел сам выкидывать хлеб.</p>
+        </div>
+      </div>
+    </section>
+    <section id="scene" class="activity" aria-label="Ранние тостеры" data-activity="circuit">
+      <div id="overflow-wrapper">
+        <div class="art circuit-art">
+          <img class="scene__img template-original" src="./assets/img/template/toaster-circuit.jpg" alt="" draggable="false" data-initial>
+          <img class="art-background" src="./assets/img/household/toaster-early.webp" alt="Три старинных тостера с открытыми спиралями">
+          <svg class="art-background wires" viewBox="0 0 100 100" aria-hidden="true">
+            <path data-cord="top" d="M 23 47 C 16 44, 22 38, 27.5 42.3"></path>
+            <path data-cord="middle" d="M 44.7 45.6 C 44 53, 48.5 55, 51.2 53"></path>
+            <path data-cord="bottom" d="M 66 77.8 C 63 84, 54 81, 54.8 72.4"></path>
+          </svg>
+          <span class="sprite heat-glow" data-glow="top" style="--x:38%;--y:25%;--w:19%"></span>
+          <button class="sprite art-button plug part" type="button" data-piece="top" aria-label="Вилка верхнего тостера" aria-pressed="false" style="--x:23%;--y:47%"><span aria-hidden="true"></span></button>
+          <button class="sprite art-button slot socket" type="button" data-slot="top" aria-label="Розетка верхнего тостера" style="--x:27.5%;--y:42.3%"></button>
+          <span class="sprite heat-glow" data-glow="middle" style="--x:66%;--y:49%;--w:19%"></span>
+          <button class="sprite art-button plug part" type="button" data-piece="middle" aria-label="Вилка правого тостера" aria-pressed="false" style="--x:44.7%;--y:45.6%"><span aria-hidden="true"></span></button>
+          <button class="sprite art-button slot socket" type="button" data-slot="middle" aria-label="Розетка правого тостера" style="--x:51.2%;--y:53%"></button>
+          <span class="sprite heat-glow" data-glow="bottom" style="--x:37%;--y:68%;--w:16%"></span>
+          <button class="sprite art-button plug part" type="button" data-piece="bottom" aria-label="Вилка нижнего тостера" aria-pressed="false" style="--x:66%;--y:77.8%"><span aria-hidden="true"></span></button>
+          <button class="sprite art-button slot socket" type="button" data-slot="bottom" aria-label="Розетка нижнего тостера" style="--x:54.8%;--y:72.4%"></button>
+        </div>
+        <div class="scene-panel">
+          <details class="scene-controls">
+            <summary>Подключить спирали</summary>
+            <div class="activity-controls"><button type="button" data-reset>Отключить спирали</button></div>
+          </details>
+          <p class="activity-status" role="status">Перетащи вилки к розеткам. Можно выбрать вилку, а затем розетку.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./assets/scene-tools.js"></script>
+  <script src="./assets/fit-parts.js"></script>
+  <script src="./assets/page14.js"></script>
+</body>
+
+</html>

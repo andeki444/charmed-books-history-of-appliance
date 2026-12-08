@@ -1,0 +1,14 @@
+/* Страница 17. */
+
+#textbox { padding-bottom: max(72px, 5vw); }
+#textbox .diy-btn-home { color: #fff; text-underline-offset: .2em; }
+
+.heat-model { position: relative; width: min(88%, 470px); aspect-ratio: 1.9; border-bottom: 2px solid #fff; }
+.heat-lamp { position: absolute; left: 5%; top: 25%; width: 19%; aspect-ratio: 1; border: 2px solid #fff; border-radius: 50%; transition: background .2s ease; }
+.heat-model.heating .heat-lamp { background: #ffdf7d; }
+.bread-sample { position: absolute; bottom: 8%; width: 23%; aspect-ratio: 1; display: grid; place-items: center; border: 3px solid #936140; border-radius: 35% 35% 14% 14%; background: #fbecd2; color: #171717; transition: background .5s ease; }
+.bread-sample.near { left: 33%; }
+.bread-sample.far { right: 6%; }
+.bread-sample.near.warmed { background: #d78a37; }
+.bread-sample.far.warmed { background: #eed1a2; }
+@media (prefers-reduced-motion: reduce) { .heat-model * { transition: none; } }

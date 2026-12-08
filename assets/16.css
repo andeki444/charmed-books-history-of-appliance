@@ -1,0 +1,70 @@
+/* Страница 16. */
+
+.toast-window {
+  display: grid;
+  place-items: end center;
+  height: 23%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.toast {
+  width: 52%;
+  aspect-ratio: 1.12;
+  display: block;
+  box-sizing: border-box;
+  border: min(5px, 0.85cqw) solid var(--crust, #916044);
+  border-radius: 40% 43% 15% 15% / 28% 28% 14% 14%;
+  background: radial-gradient(circle, #96491b45 12%, transparent 24%) 1px 1px / 9px 8px, var(--crumb, #f6dda3);
+}
+.toast-window .toast { transform: translateY(0); transition: transform 230ms ease-in; }
+.toast-window .toast.in-slot { transform: translateY(110%); }
+.toast-window .toast.is-flying { animation: pop-toast 450ms cubic-bezier(.18,.69,.31,1.07); }
+@keyframes pop-toast {
+  0% { transform: translateY(105%); }
+  65% { transform: translateY(-23%) rotate(-8deg); }
+  100% { transform: translateY(0); }
+}
+.lever {
+  --x: 29%;
+  --y: 47%;
+  --w: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.lever:hover, .lever:focus-visible { box-shadow: inset 0 0 0 1px var(--accent); }
+
+.modern-art .toast-window { --x: 50%; --y: 31%; --w: 27%; }
+.modern-art .lever { --x: 65%; --y: 51%; }
+.modern-art .toast-window.is-popping { overflow: visible; }
+.toast-dog-carry {
+  position: absolute;
+  z-index: 10;
+  width: 55%;
+  left: 2%;
+  top: 54%;
+  pointer-events: none;
+}
+.art-target {
+  position: absolute;
+  z-index: 5;
+  top: var(--y);
+  left: var(--x);
+  width: var(--w);
+  height: var(--h);
+  min-height: 28px;
+  min-width: 28px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.toaster-mode {
+  --x: 45%;
+  --y: 26.5%;
+  --w: 33%;
+  --h: 17%;
+  z-index: 10;
+  color: #fff;
+  font-size: clamp(.8rem, 1.15cqw, 1.65rem);
+  line-height: 1.15;
+}

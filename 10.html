@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru-RU">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Пылесос | Charmed Books</title>
+  <link rel="icon" type="image/png" href="./assets/img/icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./assets/main.css">
+  <link rel="stylesheet" href="./assets/household.css">
+  <link rel="stylesheet" href="./assets/10.css">
+  <link rel="stylesheet" href="./assets/ui.css">
+
+  <script>
+    window.addEventListener('load', function () {
+      var loader = document.getElementById('loader');
+      if (loader) loader.remove();
+    });
+  </script>
+
+  <script src="./assets/book-progress.js"></script>
+  <script src="./postMessageHandler.js"></script>
+  <script src="./assets/ui.js"></script>
+</head>
+
+<body>
+
+  <div id="loader">
+    <div class="lds-ring"><div></div><div></div><div></div><div></div></div>
+  </div>
+
+  <main>
+    <section id="content">
+      <div id="textbox">
+        <div class="content-item">
+          <h3>Пылесос</h3>
+          <p>Убирать в доме люди начали очень давно. Тысячи лет они пользовались вениками, метлами и тряпками.  Это было медленно и тяжело. В XIX веке изобретатели задумались: как сделать уборку чище и легче?</p>
+          <p>В 1860 году американец Даниэль Хесс получил патент — особое свидетельство, что он первым придумал устройство для сбора пыли. Его машина напоминала большой сундук с ручкой. Внутри были вращающиеся щетки, которые поднимали пыль с пола. Рядом находились мехи — такие же, как у кузнецов, которые раздувают огонь. Когда человек крутил ручку, щетки вертелись, а мехи сжимались, разжимались и создавали воздушный поток. Пыль засасывало внутрь в специальный мешок. Это был первый в истории прибор, который втягивал грязь в себя.</p>
+          <p>Но устройство Хесса никто не построил, потому что оно было слишком сложным и дорогим.</p>
+          <p>В 1868 году другой американец, Айвз Макгаффи, пошел дальше. Он создал пылесос под названием «Whirlwind», что значит «Вихрь». Это была легкая металлическая трубка с пропеллером внутри. На конце трубки  Айвз Макгаффи крепил щетку. Сверху находилась ручка, которую нужно было очень быстро крутить. Пропеллер вращался и засасывал пыль вместе с воздухом, а грязь падала в мешочек. Крутить ручку приходилось с такой скоростью, что через пять минут хозяйка уставала. К тому же пропеллер был слабым и втягивал только легкую пыль.</p>
+          <p>В 1876 году в Америке появилась новая модель. Ее придумал Мелвилл Биллингс. Пылесос назывался «Baby Daisy», то есть «Малышка Маргаритка». Он был похож на большой насос с длинной ручкой. Человек ставил устройство на пол и толкал ручку вперед-назад, как поршень. При этом воздух с пылью засасывался через широкое сопло и попадал в мешок. Этот пылесос был проще в обращении, но все равно требовал физической силы.</p>
+          <p>В конце XIX века случилось важное событие. В 1898 году британский инженер Джон Турман создал пылесос, который работал от бензинового двигателя. Шланг длиной в несколько десятков метров протягивали через окна внутрь, и мощный двигатель высасывал пыль из всех ковров. Такую уборку могли позволить себе только очень богатые люди.</p>
+        </div>
+      </div>
+    </section>
+    <section id="scene" class="activity" aria-label="Пылесос с мехами" data-activity="pump">
+      <div id="overflow-wrapper">
+        <div class="art pump-art">
+          <img class="scene__img template-original" src="./assets/img/template/vacuum-bellows.jpg" alt="" draggable="false" data-initial>
+          <button class="sprite art-button pump" id="pump" type="button" aria-label="Нажать на мехи">
+            <img class="pump-bellows" src="./assets/img/household/bellows.webp" alt="">
+            <img class="pump-base" src="./assets/img/household/pump-base.webp" alt="">
+            <img class="pump-hub" src="./assets/img/household/pump-hub.webp" alt="">
+          </button>
+          <img class="sprite litter" style="--x:17%;--y:20%;--w:19%" src="./assets/img/household/paper.webp" alt="">
+          <img class="sprite litter" style="--x:82%;--y:33%;--w:19%" src="./assets/img/household/can.webp" alt="">
+          <img class="sprite litter" style="--x:15%;--y:54%;--w:22%" src="./assets/img/household/cups.webp" alt="">
+          <img class="sprite litter" style="--x:82%;--y:61%;--w:22%" src="./assets/img/household/wrappers.webp" alt="">
+          <img class="sprite litter" style="--x:22%;--y:80%;--w:20%" src="./assets/img/household/sock.webp" alt="">
+          <img class="sprite litter" style="--x:75%;--y:85%;--w:25%" src="./assets/img/household/bag.webp" alt="">
+        </div>
+        <div class="scene-panel">
+          <details class="scene-controls" open>
+            <summary>Убрать мусор</summary>
+            <div class="activity-controls"><button type="button" data-start>Нажать на мехи</button><button type="button" data-reset hidden>Сначала</button></div>
+          </details>
+          <p class="activity-status" role="status">Нажми на пылесос, чтобы сжать мехи и собрать мусор.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./assets/scene-tools.js"></script>
+  <script src="./assets/page10.js"></script>
+</body>
+
+</html>

@@ -10,6 +10,8 @@ document.addEventListener('DOMContentLoaded', function () {
   var hint = document.getElementById('ice-hint');
 
   if (!ice || !wrapper) return;
+  ice.tabIndex = 0;
+  ice.setAttribute('role', 'button');
 
   var isDragging = false;
   var isPlaced = false;
@@ -60,6 +62,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // Если лед поднесли близко к центру погреба (x: 32..60%, y: 36..68%)
     if (currentLeft > 30 && currentLeft < 62 && currentTop > 35 && currentTop < 70) {
       isPlaced = true;
+      BookProgress.complete(2);
       ice.classList.add('placed');
       if (hint) {
         hint.textContent = 'Отлично! Продукты охлаждены и сохранят свежесть ❄️';
@@ -75,6 +78,14 @@ document.addEventListener('DOMContentLoaded', function () {
   ice.addEventListener('touchstart', onPointerDown, { passive: false });
   window.addEventListener('touchmove', onPointerMove, { passive: false });
   window.addEventListener('touchend', onPointerUp);
+  ice.addEventListener('keydown', function (event) {
+    if (isPlaced || (event.key !== 'Enter' && event.key !== ' ')) return;
+    event.preventDefault();
+    isDragging = true;
+    ice.style.left = '46%';
+    ice.style.top = '50%';
+    onPointerUp();
+  });
   
   window.addEventListener('keydown', function (e) {
     if (e.key === 'r' || e.key === 'R' || e.key === 'к' || e.key === 'К') {

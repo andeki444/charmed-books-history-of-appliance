@@ -1,8 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
   'use strict';
 
-  localStorage.setItem('done_fridge', 'true');
-
   var btn1 = document.querySelector('[data-step="1"]');
   var btn2 = document.querySelector('[data-step="2"]');
   var btn3 = document.querySelector('[data-step="3"]');
@@ -27,6 +25,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   btn3.addEventListener('click', function () {
     food.classList.add('layer-shown');
+    BookProgress.complete(5);
     btn3.disabled = true;
     status.textContent = '🎉 Готово! Мини-холодильник охлаждает без электричества!';
   });

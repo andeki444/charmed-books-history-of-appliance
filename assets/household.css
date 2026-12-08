@@ -1,0 +1,140 @@
+/* Общие примитивы сцен пылесоса и тостера. Стили отдельных страниц находятся в N.css. */
+
+body, #content { background-color: #121212; }
+#textbox { align-items: flex-start; max-width: 620px; }
+#textbox h3 { color: #ffffff; font-family: "Montserrat", sans-serif; font-size: clamp(18px, 1.8vw, 26px); margin-bottom: 18px; }
+#textbox p { color: #d4d4d8; font-family: "Montserrat", sans-serif; font-size: clamp(12px, 1.0vw, 15px); line-height: 1.55; margin-bottom: 16px; }
+
+#textbox ul, #textbox ol { margin: 0 0 1.15em; padding-inline-start: 1.5em; color: #d4d4d8;
+  font: 400 clamp(12px, 1vw, 15px)/1.55 "Montserrat", sans-serif; }
+.screen-reader-only { position: absolute; width: 1px; height: 1px; margin: -1px !important;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+#scene .art { position: absolute; inset: 0; overflow: hidden; isolation: isolate; container-type: inline-size; background: #192e71; color: #fff; }
+.activity { --accent: #ffdf7d; color: #fff; }
+.scene-panel {
+  position: absolute; bottom: 58px; left: 8px; z-index: 20; max-width: calc(100% - 16px);
+  padding: 6px 10px; background: #121212; color: #fff; font: 400 .875rem "Montserrat", sans-serif;
+}
+.scene-controls summary { cursor: pointer; }
+.scene-panel .activity-status { margin-top: 6px; }
+.activity :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.activity [hidden] { display: none; }
+@media (orientation: portrait) { .scene-panel { bottom: 8px; } }
+
+.art .scene__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.template-original { z-index: 9; }
+.art-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.sprite {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  translate: -50% -50%;
+}
+
+.art-button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.art-button img {
+  display: block;
+  width: 100%;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.activity-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 7px 10px;
+  padding: 6px 16px 4px;
+}
+
+.activity-controls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+}
+
+.activity-controls button, .activity-controls select {
+  min-height: 44px;
+  border: 1px solid #ffffff80;
+  border-radius: 7px;
+  padding: 6px 11px;
+  background: #f5f1e6;
+  color: #142642;
+  font: inherit;
+  font-weight: 700;
+}
+
+.activity-controls button:not(:disabled) { cursor: pointer; }
+.activity-controls button:not(:disabled):hover { background: var(--accent); }
+.activity-controls button:disabled { opacity: .58; }
+.activity-controls input[type="range"] { width: 90px; accent-color: var(--accent); }
+.activity-controls input[type="range"]:disabled { opacity: .58; }
+
+.activity-status {
+  width: min(92%, 550px);
+  min-height: 2.8em;
+  margin: 4px 0 8px;
+  text-align: center;
+  font-size: clamp(15px, 1.3vw, 19px);
+  line-height: 1.35;
+}
+
+.activity-status { margin-block-end: 0; min-height: 0; text-align: left; font-size: .875rem; }
+.diy-experiment {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(6px, 2vw, 18px);
+  padding: 5% 5% 10%;
+  background: #192e71;
+  color: #fff;
+  font: 400 clamp(.75rem, 1.5vw, 1rem)/1.35 "Montserrat", sans-serif;
+  text-align: center;
+}
+.diy-experiment :is(h3, p) { margin: 0; }
+.diy-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.diy-buttons button {
+  min-height: 38px;
+  padding: 5px 9px;
+  border: 1px solid #fff;
+  background: #121212;
+  color: #fff;
+}
+.diy-buttons button:disabled { opacity: .6; }
+.diy-buttons button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .activity *, .activity *::before, .activity *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

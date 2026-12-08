@@ -13,6 +13,8 @@
   margin: 0;
   padding: 0;
 }
+#UI #UI__next-page-button[aria-disabled="true"] { opacity: .58; }
+#UI :is(button, a):focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
 #UI #UI__navigation{
   width:100vw;
 width:100svw;

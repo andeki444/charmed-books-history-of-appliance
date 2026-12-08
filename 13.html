@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru-RU">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Пылесос | Charmed Books</title>
+  <link rel="icon" type="image/png" href="./assets/img/icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./assets/main.css">
+  <link rel="stylesheet" href="./assets/household.css">
+  <link rel="stylesheet" href="./assets/13.css">
+  <link rel="stylesheet" href="./assets/ui.css">
+
+  <script>
+    window.addEventListener('load', function () {
+      var loader = document.getElementById('loader');
+      if (loader) loader.remove();
+    });
+  </script>
+
+  <script src="./assets/book-progress.js"></script>
+  <script src="./postMessageHandler.js"></script>
+  <script src="./assets/ui.js"></script>
+</head>
+
+<body>
+
+  <div id="loader">
+    <div class="lds-ring"><div></div><div></div><div></div><div></div></div>
+  </div>
+
+  <main>
+    <section id="content">
+      <div id="textbox">
+        <div class="content-item">
+          <h3>&quot;Сделай сам&quot;: Пылесос</h3>
+          <div>
+            <p>Что понадобится:</p>
+            <ul>
+              <li>Пластиковая бутылка</li>
+              <li>Трубочка</li>
+              <li>Чистый (!) носок</li>
+              <li>Бумажки</li>
+              <li>Скотч</li>
+            </ul>
+          </div>
+          <div>
+            <p>Как сделать:</p>
+            <ol>
+              <li>Отрежь дно у бутылки или попроси маму или папу. В горлышко вставь трубочку и закрепи её скотчем.</li>
+              <li>На срез бутылки натяни носок — это будет фильтр.</li>
+              <li>Направь &quot;насадку&quot; на бумажки и втягивай воздух через трубочку.</li>
+              <li>Смотри, бумажки остаются на фильтре, как в самом первом ручном пылесосе!</li>
+            </ol>
+          </div>
+          <a class="diy-btn-home" href="./index.html">Вернуться на главную и выбрать другую историю</a>
+        </div>
+      </div>
+    </section>
+    <section id="scene" aria-label="Опыт с фильтром">
+      <div id="overflow-wrapper" class="diy-experiment filter-experiment">
+        <h3>Как фильтр ловит мусор</h3>
+        <div class="filter-model" aria-hidden="true">
+          <div class="filter-neck"></div><div class="filter-mesh"></div>
+          <i class="paper-piece"></i><i class="paper-piece"></i><i class="paper-piece"></i>
+        </div>
+        <p id="filter-status" role="status">Установите фильтр на бутылку.</p>
+        <div class="diy-buttons">
+          <button type="button" id="filter-work">Установить фильтр</button>
+          <button type="button" id="filter-reset" hidden>Повторить</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="./assets/page13.js"></script>
+</body>
+
+</html>

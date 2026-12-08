@@ -5,13 +5,14 @@
 
 /* Общее количество страниц книги.
    Должно совпадать с totalStandardPages в assets/ui.js. */
-var BOOK_TOTAL_PAGES = 12;
+var BOOK_TOTAL_PAGES = 17;
 
 window.addEventListener('message', function (event) {
   if (!event.data || event.data.newPageNumber === undefined) return;
 
   var pageNumber = parseInt(event.data.newPageNumber, 10);
   if (isNaN(pageNumber)) return;
+  if (!BookProgress.canGo(pageNumber)) return;
 
   var page = (pageNumber <= 1 || pageNumber > BOOK_TOTAL_PAGES) ? 'index' : pageNumber;
   window.location.href = './' + page + '.html';

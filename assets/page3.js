@@ -15,9 +15,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var coolingProgress = 0; // от 0 до 100
   var micStarted = false;
+  var activeStream;
+  var microphone = document.getElementById('enable-microphone');
+
+  function stopMicrophone() {
+    activeStream?.getTracks().forEach(track => track.stop());
+    activeStream = null;
+  }
 
   function updateCoolingVisuals(progress) {
     var ratio = Math.min(1, progress / 100);
+    if (ratio === 1) {
+      stopMicrophone();
+      microphone.hidden = true;
+      BookProgress.complete(3);
+    }
 
     // Трубка начинает светиться синим
     if (coil) {
@@ -52,6 +64,10 @@ document.addEventListener('DOMContentLoaded', function () {
     micStarted = true;
 
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      activeStream = stream;
+      if (coolingProgress >= 100) { stopMicrophone(); return; }
+      microphone.textContent = 'Микрофон включён';
+      microphone.disabled = true;
       var AudioContext = window.AudioContext || window.webkitAudioContext;
       var audioCtx = new AudioContext();
       var source = audioCtx.createMediaStreamSource(stream);
@@ -75,19 +91,22 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (coolingProgress < 100) {
           requestAnimationFrame(checkVolume);
+        } else {
+          audioCtx.close();
         }
       }
       requestAnimationFrame(checkVolume);
     }).catch(function () {
-      // Если доступ к микрофону отклонен — работает клик
+      stopMicrophone();
+      microphone.textContent = 'Нажмите трижды на холодильник';
     });
   }
 
-  // Пробуем включить микрофон сразу + по первому клику
-  initMicrophone();
+  microphone.addEventListener('click', initMicrophone);
+  window.addEventListener('pagehide', stopMicrophone);
 
   function boostCooling() {
-    initMicrophone();
+    if (coolingProgress >= 100) return;
     coolingProgress = Math.min(100, coolingProgress + 35);
     updateCoolingVisuals(coolingProgress);
   }

@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (bubbleDone) bubbleDone.style.opacity = '1';
 
       // Отмечаем главу "Стиральная машина" как пройденную для главной страницы
-      localStorage.setItem('done_washer', 'true');
+      BookProgress.complete(8);
 
       // Показываем финальные кнопки выбора: "Сделай сам" или "На главную"
       var navBox = document.createElement('div');

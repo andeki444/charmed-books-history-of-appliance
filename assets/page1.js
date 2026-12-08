@@ -63,19 +63,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // 2. Переходы по клику на бытовую технику
   var appliances = document.querySelectorAll('.appliance');
-  var techPages = {
-    fridge: '2.html',
-    washer: '5.html',
-    vacuum: '9.html',
-    toaster: '13.html',
-    tv: '17.html',
-    microwave: '21.html'
-  };
-
+  var statusLabels = document.querySelectorAll('.appliance-status');
   appliances.forEach(function (item) {
+    item.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        item.click();
+      }
+    });
     item.addEventListener('click', function () {
-      var techKey = item.getAttribute('data-tech');
-      var targetPage = techPages[techKey];
+      statusLabels.forEach(function (label) { label.classList.remove('visible'); });
+      var targetPage = item.dataset.page;
+      if (!targetPage) {
+        document.getElementById(item.dataset.status).classList.add('visible');
+        return;
+      }
       var scene = document.getElementById('scene');
 
       // Плавное приближение (зум) и затемнение перед переходом в историю
@@ -88,7 +90,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       setTimeout(function () {
         if (targetPage) {
-          window.location.href = './' + targetPage;
+          window.location.href = './' + targetPage + '.html';
         }
       }, 500);
     });
@@ -120,42 +122,26 @@ document.addEventListener('DOMContentLoaded', function () {
       }, 250);
     });
   }
-  // Карта перехода к главам техники (с учетом всех страниц конструктора)
-  var techPages = {
-    fridge: '2.html',      // Холодильник (страницы 2, 3, 4 + конструктор 5)
-    washer: '6.html',      // Стиральная машина (страницы 6, 7, 8 + конструктор 9)
-    vacuum: '10.html',
-    toaster: '14.html',
-    tv: '18.html',
-    microwave: '22.html'
-  };
-
   // Отмечаем пройденные истории на главной странице
-  var completedMap = {
-    fridge: localStorage.getItem('done_fridge') === 'true',
-    washer: localStorage.getItem('done_washer') === 'true'
-  };
-
-  Object.keys(completedMap).forEach(function (key) {
-    if (completedMap[key]) {
+  ['fridge', 'washer', 'vacuum', 'toaster'].forEach(function (key) {
+    if (BookProgress.studied(key)) {
       var el = document.getElementById(key);
       if (el) {
         el.classList.add('tech-completed');
         // Создаем значок галочки над прибором
         var badge = document.createElement('div');
         badge.className = 'completed-badge';
-        badge.innerHTML = '✓ Изучено';
-        badge.style.left = el.style.left || getComputedStyle(el).left;
-        badge.style.top = el.style.top || getComputedStyle(el).top;
-        el.parentNode.appendChild(badge);
+        badge.textContent = '✓ Изучено';
+        badge.style.left = (100 * el.offsetLeft / el.parentElement.clientWidth) + '%';
+        badge.style.top = (100 * el.offsetTop / el.parentElement.clientHeight) + '%';
+        el.after(badge);
       }
     }
   });
 
-  // Сброс всего прогресса по клавише R для удобного тестирования
+  // Перезагрузить сцену.
   window.addEventListener('keydown', function (e) {
     if (e.key === 'r' || e.key === 'R' || e.key === 'к' || e.key === 'К') {
-      localStorage.clear();
       window.location.reload();
     }
   });

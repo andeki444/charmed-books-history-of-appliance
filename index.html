@@ -23,6 +23,7 @@
     });
   </script>
 
+  <script src="./assets/book-progress.js"></script>
   <script src="./postMessageHandler.js"></script>
   <script src="./assets/ui.js"></script>
 </head>
@@ -58,12 +59,14 @@
         </div>
 
         <!-- 3. Интерактивная техника -->
-        <img class="scene__img appliance autotrim" id="tv" data-tech="tv" data-page="17" src="./assets/img/page-1/tv.png" alt="Телевизор">
-        <img class="scene__img appliance autotrim" id="vacuum" data-tech="vacuum" data-page="9" src="./assets/img/page-1/vacuum.png" alt="Пылесос">
-        <img class="scene__img appliance autotrim" id="washer" data-tech="washer" data-page="5" src="./assets/img/page-1/washer.png" alt="Стиральная машина">
-        <img class="scene__img appliance autotrim" id="toaster" data-tech="toaster" data-page="13" src="./assets/img/page-1/toaster.png" alt="Тостер">
-        <img class="scene__img appliance autotrim" id="microwave" data-tech="microwave" data-page="21" src="./assets/img/page-1/microwave.png" alt="Микроволновка">
-        <img class="scene__img appliance autotrim" id="fridge" data-tech="fridge" data-page="2" src="./assets/img/page-1/fridge.png" alt="Холодильник">
+        <img class="scene__img appliance autotrim" id="tv" tabindex="0" role="button" aria-describedby="tv-status" data-status="tv-status" src="./assets/img/page-1/tv.png" alt="Телевизор">
+        <span class="appliance-status" id="tv-status" role="status">В разработке</span>
+        <img class="scene__img appliance autotrim" id="vacuum" tabindex="0" role="link" data-page="10" src="./assets/img/page-1/vacuum.png" alt="Пылесос">
+        <img class="scene__img appliance autotrim" id="washer" tabindex="0" role="link" data-page="6" src="./assets/img/page-1/washer.png" alt="Стиральная машина">
+        <img class="scene__img appliance autotrim" id="toaster" tabindex="0" role="link" data-page="14" src="./assets/img/page-1/toaster.png" alt="Тостер">
+        <img class="scene__img appliance autotrim" id="microwave" tabindex="0" role="button" aria-describedby="microwave-status" data-status="microwave-status" src="./assets/img/page-1/microwave.png" alt="Микроволновка">
+        <span class="appliance-status" id="microwave-status" role="status">В разработке</span>
+        <img class="scene__img appliance autotrim" id="fridge" tabindex="0" role="link" data-page="2" src="./assets/img/page-1/fridge.png" alt="Холодильник">
 
         <!-- 4. Персонажи -->
         <img class="scene__img autotrim" id="cat" src="./assets/img/page-1/cat.png" alt="Кошка">

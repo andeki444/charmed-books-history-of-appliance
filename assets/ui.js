@@ -1,8 +1,8 @@
 document.addEventListener('DOMContentLoaded', function() {
 
     const UI_CONFIG = {
-        totalStandardPages: 16, // кол-во стандартных страниц
-        imageExtension: 'png', // формат картинок которые скрипт подсасывает из table-of-content
+        totalStandardPages: BOOK_TOTAL_PAGES,
+        imageExtension: 'webp',
 
         hiddenPages: [],
         //тут лежат нестандартные страницы (например, когда у вас несколько версий одной страницы должны переключаться скриптом и быть в разных html)
@@ -11,15 +11,31 @@ document.addEventListener('DOMContentLoaded', function() {
         ],
         // тут страницы с нестандартными переходами
         customNavigation: {
-            
-
+            '5.html': { next: 'index.html' }, '9.html': { next: 'index.html' },
+            '13.html': { next: 'index.html' }, '17.html': { next: 'index.html' }
         },
         //тут страницы на которых нужно выключит навигацию стрелками клавы
         disabledKeyboardPages: [],
 
         //Тут лежат подсказки
         pageHints: {
-            'index.html': 'Добро пожаловать! Нажмите на любую бытовую, чтобы узнать что за история кроется за ней.'
+            'index.html': 'Нажмите на бытовой прибор, чтобы открыть его историю.',
+            '2.html': 'Перетащите лёд в отмеченное место в погребе.',
+            '3.html': 'Подуйте в микрофон или трижды нажмите на холодильник.',
+            '4.html': 'Нажмите на дверцу холодильника и дождитесь появления мороженого.',
+            '5.html': 'Выполните три шага сборки мини-холодильника.',
+            '6.html': 'Нажмите на доску у реки, затем поводите по рубашке до 100%.',
+            '7.html': 'Нажмите и удерживайте стиральную машину, пока мотор не запустится.',
+            '8.html': 'Несколько раз нажмите на барабан, пока стирка не закончится.',
+            '9.html': 'Добавьте воду и носки, потрясите контейнер, затем прополощите вещи.',
+            '10.html': 'Нажмите на пылесос и дождитесь, когда он соберёт мусор.',
+            '11.html': 'Перетащите детали на контуры или нажимайте по очереди на деталь и её место.',
+            '12.html': 'Отметьте точки на полу, затем запустите робот-пылесос.',
+            '13.html': 'Установите фильтр и соберите все бумажки.',
+            '14.html': 'Соедините каждый провод с подходящим разъёмом.',
+            '15.html': 'Запустите тостер и поднимите тост, когда индикатор попадёт в золотую зону.',
+            '16.html': 'Выберите хлеб и степень поджарки. Запустите тостер и дождитесь собаки.',
+            '17.html': 'Подогрейте по ломтику рядом с лампой и подальше от неё, чтобы сравнить результат.'
         }
     };
 
@@ -63,9 +79,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function getSortedPages() {
         const pages = [];
-        pages.push({ filename: 'index.html', sortKey: 0, label: '0', image: 'page-index', isIndex: true });
+        pages.push({ filename: 'index.html', sortKey: 1, label: '1', image: 'page-index', isIndex: true });
 
-        for (let i = 1; i <= UI_CONFIG.totalStandardPages; i++) {
+        for (let i = 2; i <= UI_CONFIG.totalStandardPages; i++) {
             pages.push({
                 filename: `${i}.html`,
                 sortKey: i,
@@ -95,7 +111,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const currentFilename = getCurrentFilename();
         const currentPage = pages.find(p => p.filename === currentFilename) || pages[0];
         const maxPageNum = UI_CONFIG.totalStandardPages;
-        const currentNum = currentPage.isIndex ? 0 : (parseFloat(currentPage.label) || 0);
+        const currentNum = parseFloat(currentPage.label) || 1;
         const progressPercent = Math.min(100, Math.max(0, (currentNum / maxPageNum) * 100));
 
         const sidebar = el('div', '', { id: 'UI__sidebar' });
@@ -120,7 +136,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         const content = el('div', 'content', {});
         content.appendChild(el('div', 'content__chapter', {}, [
-            el('img', 'preview', { draggable: 'false', id: 'chapter-one', src: getImagePath('page-1'), srcset: `${getImagePath('page-1')} 2x` })
+            el('img', 'preview', { draggable: 'false', id: 'chapter-one', src: getImagePath('page-index'), alt: '' })
         ]));
 
         pages.forEach(page => {
@@ -131,6 +147,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
         const isActive = page.filename === currentFilename;
         const link = el('a', '', { draggable: 'false', href: page.filename });
+        link.addEventListener('click', event => {
+          if (!BookProgress.canGo(BookProgress.pageNumber(page.filename))) event.preventDefault();
+        });
         const pageDiv = el('div', `content__page ${isActive ? 'active' : ''}`, {});
 
         pageDiv.appendChild(el('img', 'content__play', { draggable: 'false', src: './svg/UI/tocPlay.svg' }));
@@ -193,6 +212,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const currentIndex = pages.findIndex(p => p.filename === currentFilename);
 
         if (currentIndex === -1) return;
+        if (direction === 'next' && !BookProgress.canGo(BookProgress.pageNumber(currentFilename) + 1)) return;
 
         if (UI_CONFIG.customNavigation[currentFilename]) {
             const target = direction === 'next'
@@ -235,6 +255,14 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     const ui = generateUI();
+    function updateTaskLock() {
+        const locked = BookProgress.locked();
+        ui.nextBtn.setAttribute('aria-disabled', String(locked));
+        ui.nextBtn.title = locked ? 'Сначала выполните задание на странице' : '';
+    }
+    updateTaskLock();
+    document.addEventListener('book-task-complete', updateTaskLock);
+    document.addEventListener('book-task-blocked', openHintModal);
 
     ui.prevBtn.addEventListener('click', (e) => { e.preventDefault(); navigate('prev'); });
     ui.nextBtn.addEventListener('click', (e) => { e.preventDefault(); navigate('next'); });
@@ -271,7 +299,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         const tag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
-        if (['input', 'textarea', 'select', 'button'].includes(tag)) {
+        if (['input', 'textarea', 'select', 'button'].includes(tag) || document.activeElement?.matches('[role="button"]')) {
             return;
         }
 

@@ -15,22 +15,23 @@ document.addEventListener('DOMContentLoaded', function () {
   var completed = false;
   var lastX = null;
   var lastY = null;
-
-  function setNextLock(locked) {
-    document.querySelectorAll('button, a').forEach(function (btn) {
-      if (btn.textContent && btn.textContent.toUpperCase().indexOf('ЧИТАТЬ ДАЛЕЕ') !== -1) {
-        btn.style.opacity = locked ? '0.35' : '1';
-        btn.style.pointerEvents = locked ? 'none' : 'auto';
-      }
-    });
-  }
-  setTimeout(function () { setNextLock(true); }, 300);
+  hotspot.tabIndex = 0;
+  hotspot.setAttribute('role', 'button');
+  shirt.tabIndex = -1;
+  shirt.setAttribute('role', 'button');
 
   function openWashboard() {
     closeup.classList.add('active');
+    shirt.tabIndex = 0;
   }
 
   if (hotspot) hotspot.addEventListener('click', openWashboard);
+  hotspot.addEventListener('keydown', function (event) {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    openWashboard();
+    shirt.focus({ preventScroll: true });
+  });
   if (bgRiver) bgRiver.addEventListener('click', openWashboard);
 
   function onRubMove(clientX, clientY) {
@@ -56,7 +57,7 @@ document.addEventListener('DOMContentLoaded', function () {
           shirt.style.transform = 'translate(0, 0) scale(1.04)';
           shirt.style.filter = 'drop-shadow(0 0 18px #ffffff) brightness(1.12)';
           hint.textContent = '✨ Бельё выстирано! Можете нажать «Читать далее →»';
-          setNextLock(false);
+          BookProgress.complete(6);
         }
       }
     }
@@ -67,9 +68,15 @@ document.addEventListener('DOMContentLoaded', function () {
   window.addEventListener('mousemove', function (e) {
     onRubMove(e.clientX, e.clientY);
   });
+  shirt.addEventListener('keydown', function (event) {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    onRubMove(0, 0);
+    onRubMove(180, 0);
+  });
 
   window.addEventListener('touchmove', function (e) {
-    if (!closeup.classList.contains('active')) return;
+    if (!closeup.classList.contains('active') || !closeup.contains(e.target)) return;
     e.preventDefault();
     onRubMove(e.touches[0].clientX, e.touches[0].clientY);
   }, { passive: false });

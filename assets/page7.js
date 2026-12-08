@@ -10,16 +10,6 @@ document.addEventListener('DOMContentLoaded', function () {
   var completed = false;
   var holdTimer = null;
 
-  function setNextLock(locked) {
-    document.querySelectorAll('button, a').forEach(function (btn) {
-      if (btn.textContent && btn.textContent.toUpperCase().indexOf('ЧИТАТЬ ДАЛЕЕ') !== -1) {
-        btn.style.opacity = locked ? '0.35' : '1';
-        btn.style.pointerEvents = locked ? 'none' : 'auto';
-      }
-    });
-  }
-  setTimeout(function () { setNextLock(true); }, 300);
-
   function startHold(e) {
     if (e) e.preventDefault();
     if (completed || holdTimer) return;
@@ -36,8 +26,9 @@ document.addEventListener('DOMContentLoaded', function () {
         completed = true;
         clearInterval(holdTimer);
         holdTimer = null;
+        washer.classList.remove('vibrating');
         status.textContent = '✅ Стирка на моторе Thor завершена! Можете читать далее →';
-        setNextLock(false);
+        BookProgress.complete(7);
       }
     }, 80);
   }
@@ -58,6 +49,11 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!el) return;
     el.addEventListener('mousedown', startHold);
     el.addEventListener('touchstart', startHold, { passive: false });
+  });
+  washer.tabIndex = 0;
+  washer.setAttribute('role', 'button');
+  washer.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter' || event.key === ' ') startHold(event);
   });
 
   window.addEventListener('mouseup', stopHold);

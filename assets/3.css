@@ -161,3 +161,15 @@ body {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
+#enable-microphone {
+  position: absolute;
+  bottom: 8%;
+  left: 4%;
+  z-index: 20;
+  min-height: 36px;
+  padding: 4px 10px;
+  background: #121212;
+  color: #fff;
+  border: 1px solid #fff;
+  cursor: pointer;
+}

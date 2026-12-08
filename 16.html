@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru-RU">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тостер | Charmed Books</title>
+  <link rel="icon" type="image/png" href="./assets/img/icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./assets/main.css">
+  <link rel="stylesheet" href="./assets/household.css">
+  <link rel="stylesheet" href="./assets/16.css">
+  <link rel="stylesheet" href="./assets/ui.css">
+
+  <script>
+    window.addEventListener('load', function () {
+      var loader = document.getElementById('loader');
+      if (loader) loader.remove();
+    });
+  </script>
+
+  <script src="./assets/book-progress.js"></script>
+  <script src="./postMessageHandler.js"></script>
+  <script src="./assets/ui.js"></script>
+</head>
+
+<body>
+
+  <div id="loader">
+    <div class="lds-ring"><div></div><div></div><div></div><div></div></div>
+  </div>
+
+  <main>
+    <section id="content">
+      <div id="textbox">
+        <div class="content-item">
+          <h1 class="screen-reader-only">Тостер</h1>
+          <p>После 1919 года автоматические тостеры быстро завоевали кухни. Но инженеры не остановились. Они продолжали делать тостеры удобнее, безопаснее и умнее. В 1920-х годах появились первые тостеры с регулировкой степени поджаривания. Раньше время задавалось таймером, но от этого хлеб иногда получался слишком светлым или слишком тёмным. Изобретатели придумали термостат — устройство, которое измеряет температуру внутри тостера. Чем дольше жарится хлеб, тем горячее становится внутри. Когда температура достигала нужного уровня, тостер сам выключался. Пользователь мог повернуть ручку и выбрать: слабый румянец, золотистая корочка или тёмно-коричневый тост.</p>
+          <p>В 1930-х годах тостеры научились поднимать хлеб плавно, а не выстреливать. Пружинный механизм стал мягче, и тосты больше не разлетались по кухне. В 1950-х появились тостеры с широкими щелями — в них помещались не только обычные ломтики, но и толстые куски домашнего хлеба, булочки и даже кусочки багета.</p>
+          <p>А что же сегодня? Современные тостеры — это уже не просто нагреватель с пружинкой. Внутри них стоят небольшие компьютеры. Пользователь может выбрать одну из нескольких настроек. Например, функция разморозки: тостер сначала слегка прогревает замороженный хлеб, а потом жарит его как обычно. Или функция подогрева булочек: специальная решётка сверху не даёт начинке вытечь, а тёплый воздух обдувает выпечку со всех сторон. Есть тостеры со встроенным термометром, который показывает точную температуру внутри. А некоторые модели позволяют опустить хлеб только наполовину, чтобы поджарить одну сторону — для бутербродов с сыром.</p>
+          <p>Самые современные тостеры подключаются к смартфону через приложение. Можно лежать в кровати и выбрать на телефоне: «поджарить хлеб до степени два», а тостер сам включится в нужное время. Некоторые модели даже умеют запоминать, как любит тосты каждый член семьи. Папа выбирает тёмную корочку, мама — светлую, а ребёнок — с режимом разморозки для вафель. Достаточно нажать одну кнопку, и тостер сделает всё сам.</p>
+          <p>Так за сто лет — с опасной открытой коробки с нихромовыми нитями до умного прибора, управляемого с телефона — тостер прошёл огромный путь. Но его главная задача осталась прежней: быстро и вкусно поджарить хлеб, чтобы завтрак был радостным и сытным.</p>
+        </div>
+      </div>
+    </section>
+    <section id="scene" class="activity" aria-label="Современный тостер" data-activity="modern">
+      <div id="overflow-wrapper">
+        <div class="art modern-art">
+          <img class="scene__img template-original" src="./assets/img/template/toaster-mode.jpg" alt="" draggable="false" data-initial>
+          <img class="art-background" src="./assets/img/household/toaster-modern.webp" alt="Современный тостер на кухонной столешнице">
+          <div class="sprite toast-window" aria-hidden="true"><span class="toast" hidden></span></div>
+          <img class="toast-dog-carry" src="./assets/img/household/toast-dog.webp" draggable="false" alt="" hidden>
+          <button type="button" class="sprite art-button lever" aria-label="Нажать рычаг тостера"></button>
+          <button type="button" class="art-target toaster-mode" aria-controls="toaster-controls" aria-expanded="false">Выберите режим</button>
+        </div>
+        <div class="scene-panel">
+          <details class="scene-controls" id="toaster-controls">
+            <summary>Выбрать режим тостера</summary>
+            <div class="activity-controls">
+              <label>Хлеб <select id="bread"><option value="white">Белый</option><option value="rye">Ржаной</option><option value="frozen">Замороженный</option></select></label>
+              <label for="browning">Поджарка <output for="browning" id="level">3</output>
+              <input type="range" min="1" max="5" value="3" id="browning">
+              </label>
+              <button type="button" data-start>Поджарить</button>
+            </div>
+          </details>
+          <p class="activity-status" role="status">Выбери хлеб и степень поджарки, затем запусти тостер.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./assets/scene-tools.js"></script>
+  <script src="./assets/page16.js"></script>
+</body>
+
+</html>

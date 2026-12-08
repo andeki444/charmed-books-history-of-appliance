@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru-RU">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тостер | Charmed Books</title>
+  <link rel="icon" type="image/png" href="./assets/img/icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./assets/main.css">
+  <link rel="stylesheet" href="./assets/household.css">
+  <link rel="stylesheet" href="./assets/15.css">
+  <link rel="stylesheet" href="./assets/ui.css">
+
+  <script>
+    window.addEventListener('load', function () {
+      var loader = document.getElementById('loader');
+      if (loader) loader.remove();
+    });
+  </script>
+
+  <script src="./assets/book-progress.js"></script>
+  <script src="./postMessageHandler.js"></script>
+  <script src="./assets/ui.js"></script>
+</head>
+
+<body>
+
+  <div id="loader">
+    <div class="lds-ring"><div></div><div></div><div></div><div></div></div>
+  </div>
+
+  <main>
+    <section id="content">
+      <div id="textbox">
+        <div class="content-item">
+          <h1 class="screen-reader-only">Тостер</h1>
+          <p>До 1919 года все тостеры были неудобными и опасными. Хлеб в них либо переворачивали вручную, либо доставали щипцами, рискуя обжечься. Самое главное — тостер не выключался сам, и хозяйке приходилось стоять рядом и следить, чтобы хлеб не превратился в уголь. В 1919 году компания General Electric решила эту проблему. Она выпустила первый безопасный электрический тостер с автоматическим механизмом выброса поджаренного хлеба.</p>
+          <p>Как же работал этот механизм? Внутри тостера стоял специальный часовой механизм — как в будильнике, только маленький. Рядом находилась биметаллическая пластинка — две разные металлические полоски, склеенные вместе. Когда хлеб нагревался, пластинка изгибалась. В нужный момент она зацепляла шестерёнку часового механизма, и пружина выталкивала горячий тост вверх. Хлеб выпрыгивал из тостера, и его можно было спокойно взять руками — не обжигаясь и не торопясь.</p>
+          <p>Этот тостер назывался Model D-12. С виду он напоминал металлический домик на ножках. Сверху были две широкие щели. Ломоть хлеба опускали в щель до упора, и он сам падал внутрь. Сбоку находилась круглая ручка-таймер. Хозяйка поворачивала ручку на нужное время — например, на две минуты для золотистой корочки или на три минуты для тёмной. Тостер отсчитывал время, и когда минуты заканчивались, хлеб выпрыгивал сам. Больше не нужно было подходить, переворачивать, пробовать пальцем — всё происходило автоматически.</p>
+          <p>Конечно, первый автоматический тостер был далёк от совершенства. Корпус сильно нагревался, и его нельзя было трогать во время работы. Таймер работал неточно — если хлеб был толстым или тонким, он мог подгореть. Но главный шаг был сделан: человеку больше не нужно было стоять над тостером и ждать. Достаточно было опустить хлеб, повернуть ручку и идти пить чай. Через пару минут выпрыгнувший тост сам сообщал, что завтрак готов.</p>
+          <p>Так компания General Electric совершила переворот в приготовлении завтраков. Идея автоматического выброса быстро распространилась по всему миру. Другие компании начали делать свои поп-ап тостеры. К 1920-м годам они стали привычной вещью на кухнях в Америке и Европе, и люди наконец забыли про подгоревший хлеб и обожжённые пальцы.</p>
+        </div>
+      </div>
+    </section>
+    <section id="scene" class="activity" aria-label="Тостер с рычагом" data-activity="timer">
+      <div id="overflow-wrapper">
+        <div class="art timer-art">
+          <img class="scene__img template-original" src="./assets/img/template/toaster-time.jpg" alt="" draggable="false" data-initial>
+          <img class="art-background" src="./assets/img/template/toaster-ready.jpg" alt="Тостер с рычажком на кухонном столе">
+          <div class="sprite toast-window" aria-hidden="true"><span class="toast"></span></div>
+          <button type="button" class="sprite art-button lever" aria-label="Нажать рычаг тостера"></button>
+        </div>
+        <div class="scene-panel">
+          <details class="scene-controls" open>
+            <summary>Поймать золотую корочку</summary>
+            <div class="activity-controls timer-controls">
+              <label>Поджарка <progress max="100" value="0" aria-label="Степень поджарки"></progress></label>
+              <button type="button" data-start>Начать</button><button type="button" data-stop disabled>Поднять тост</button>
+            </div>
+          </details>
+          <p class="activity-status" role="status">Подними тост, когда полоска дойдёт до золотой зоны.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./assets/scene-tools.js"></script>
+  <script src="./assets/page15.js"></script>
+</body>
+
+</html>

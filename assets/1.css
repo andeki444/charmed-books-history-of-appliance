@@ -113,6 +113,25 @@ main {
   z-index: 25 !important;
 }
 
+.appliance:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.appliance[data-status] { filter: brightness(.8); }
+.appliance-status {
+  position: absolute;
+  z-index: 26;
+  display: none;
+  transform: translateX(-50%);
+  padding: 3px 6px;
+  background: #000;
+  color: #fff;
+  font: 400 clamp(8px, 1.1vw, 14px) "Montserrat", sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#tv-status { left: 67.5%; top: 21%; }
+#microwave-status { left: 75.5%; top: 42%; }
+.appliance:is(:hover, :focus-visible) + .appliance-status,
+.appliance-status.visible { display: block; }
+
 /* Телевизор: w=119px, h=77px в макете */
 #tv {
   left: 60.5%;

@@ -1,0 +1,13 @@
+/* Страница 10. */
+
+.pump-art { cursor: pointer; }
+.pump { --x: 50%; --y: 52%; --w: 46%; z-index: 2; }
+.pump-bellows { transform-origin: center bottom; }
+.pump .pump-base { margin-top: -1px; }
+.pump .pump-hub { position: absolute; left: 46.77%; top: 73.37%; width: 15.38%; }
+.pump.is-pumping .pump-bellows { animation: compress 270ms ease-in-out; }
+.litter { pointer-events: none; }
+@keyframes compress { 48% { transform: scaleY(.69); } }
+
+
+#scene .pump-art { background: #01307a; }

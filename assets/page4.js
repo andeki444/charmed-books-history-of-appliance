@@ -38,10 +38,9 @@ document.addEventListener('DOMContentLoaded', function () {
       if (icecream) icecream.classList.add('dropped');
       if (catSit) catSit.style.opacity = '0';
       if (catWalk) catWalk.style.opacity = '1';
+      BookProgress.complete(4);
+      document.getElementById('overflow-wrapper').appendChild(navBox);
     }, 150);
-
-    // Отмечаем, что история про холодильник полностью пройдена!
-    localStorage.setItem('done_fridge', 'true');
 
     // Показываем кнопки перехода: в конструктор "Сделай сам" или на Главную
     var navBox = document.createElement('div');
@@ -49,7 +48,6 @@ document.addEventListener('DOMContentLoaded', function () {
     navBox.innerHTML =
       '<a href="./5.html" style="background:#0284c7; color:#fff; padding:10px 16px; border-radius:12px; text-decoration:none; font-family:Montserrat,sans-serif; font-size:13px; font-weight:600; white-space:nowrap;">🧪 Сделай сам!</a>' +
       '<a href="./index.html" style="background:#16a34a; color:#fff; padding:10px 16px; border-radius:12px; text-decoration:none; font-family:Montserrat,sans-serif; font-size:13px; font-weight:600; white-space:nowrap;">🏠 На главную</a>';
-    document.getElementById('overflow-wrapper').appendChild(navBox);
   }
 
   if (doorClosed) doorClosed.addEventListener('click', openFridge);
@@ -61,20 +59,5 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  function setNextButtonLock(locked) {
-    document.querySelectorAll('button, a').forEach(function (btn) {
-      if (btn.textContent && btn.textContent.toUpperCase().indexOf('ЧИТАТЬ ДАЛЕЕ') !== -1) {
-        if (locked) {
-          btn.style.opacity = '0.35';
-          btn.style.pointerEvents = 'none';
-          btn.title = 'Сначала подуйте в микрофон или нажмите на холодильник!';
-        } else {
-          btn.style.opacity = '1';
-          btn.style.pointerEvents = 'auto';
-          btn.title = '';
-        }
-      }
-    });
-  }
-  setTimeout(function () { setNextButtonLock(true); }, 300);
+
 });

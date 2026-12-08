@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru-RU">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Пылесос | Charmed Books</title>
+  <link rel="icon" type="image/png" href="./assets/img/icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./assets/main.css">
+  <link rel="stylesheet" href="./assets/household.css">
+  <link rel="stylesheet" href="./assets/11.css">
+  <link rel="stylesheet" href="./assets/ui.css">
+
+  <script>
+    window.addEventListener('load', function () {
+      var loader = document.getElementById('loader');
+      if (loader) loader.remove();
+    });
+  </script>
+
+  <script src="./assets/book-progress.js"></script>
+  <script src="./postMessageHandler.js"></script>
+  <script src="./assets/ui.js"></script>
+</head>
+
+<body>
+
+  <div id="loader">
+    <div class="lds-ring"><div></div><div></div><div></div><div></div></div>
+  </div>
+
+  <main>
+    <section id="content">
+      <div id="textbox">
+        <div class="content-item">
+          <h1 class="screen-reader-only">Пылесос</h1>
+          <p>Наступил XX век. В 1901 году британский инженер Хьюберт Бут совершил настоящий переворот. Он создал первый в мире электрический пылесос и назвал его «Puffing Billy» — «Пыхтящий Билли».</p>
+          <p>Это устройство было огромным и напоминало маленький вагончик. Длина пылесоса достигала почти полутора метров, а весил он столько же, сколько взрослый мужчина — около восьмидесяти килограммов. Внутри стоял электрический двигатель мощностью пять лошадиных сил. Это очень много для бытового прибора. Такой мотор мог бы работать на небольшой фабрике.</p>
+          <p>«Puffing Billy» не завозили в дом. Он оставался на улице. К нему присоединяли длинные резиновые шланги длиной до тридцати метров с металлической насадкой. Их протаскивали через окна или двери прямо в комнаты. Когда двигатель включался, он с грохотом начинал всасывать воздух с пылью, песком и даже мелкими камнями. Грязь оседала в специальном тканевом мешке, а чистый воздух выходил обратно.</p>
+          <p>Работал «Puffing Billy» очень шумно. Из него вырывались клубы пыли, потому что мешок задерживал не всю грязь. Пылесос также был не сильно удобным. Чтобы убрать одну комнату, нужно было сначала затащить шланги через окно, потом обойти с насадкой каждый ковер, а затем вытряхивать мешок с пылью. Уборка занимала почти столько же времени, сколько обычная ручная.</p>
+          <p>Хьюберт Бут создал специальную компанию, которая предлагала услуги по уборке с помощью «Puffing Billy». К дому клиента подъезжала повозка с пылесосом, и два рабочих протягивали шланги. Уборка стоила дорого. Но богатые люди соглашались платить, потому ковры становились заметно чище, чем после выбивания палками.</p>
+          <p>«Puffing Billy» выпускали несколько лет. Для него сделали мешки из более плотной ткани, чтобы пыль не вылетала наружу, добавили колеса, чтобы его легче было перевозить. Но устройство все еще было слишком большим и не могло поместиться в доме. Люди мечтали о маленьком пылесосе, который можно было бы держать в шкафу. Но до такой мечты было еще далеко.</p>
+        </div>
+      </div>
+    </section>
+    <section id="scene" class="activity" aria-label="Детали пылесоса" data-activity="assembly">
+      <div id="overflow-wrapper">
+        <div class="art assembly-art">
+          <img class="scene__img template-original" src="./assets/img/template/vacuum-assembly.jpg" alt="" draggable="false" data-initial>
+          <img class="art-background" src="./assets/img/household/rug.webp" alt="">
+          <img class="art-background assembly-outline" src="./assets/img/household/outline.webp" alt="">
+          <button class="sprite art-button part" type="button" data-piece="motor" aria-label="Корпус" aria-pressed="false" style="--x:72%;--y:32%;--w:28%"><img src="./assets/img/household/motor.webp" alt=""></button>
+          <button class="sprite art-button slot" type="button" data-slot="motor" aria-label="Место для детали: корпус" style="--x:47.2%;--y:40.4%;--w:31%"></button>
+          <button class="sprite art-button part" type="button" data-piece="wheel" aria-label="Левое колесо" aria-pressed="false" style="--x:24%;--y:23%;--w:16%"><img src="./assets/img/household/wheel-left.webp" alt=""></button>
+          <button class="sprite art-button slot" type="button" data-slot="wheel" aria-label="Место для детали: левое колесо" style="--x:35.2%;--y:61.5%;--w:17%"></button>
+          <button class="sprite art-button part" type="button" data-piece="wheel" aria-label="Правое колесо" aria-pressed="false" style="--x:74%;--y:77.5%;--w:16%"><img src="./assets/img/household/wheel-right.webp" alt=""></button>
+          <button class="sprite art-button slot" type="button" data-slot="wheel" aria-label="Место для детали: правое колесо" style="--x:61.3%;--y:61.6%;--w:17%"></button>
+          <button class="sprite art-button part" type="button" data-piece="bag" aria-label="Пылесборник" aria-pressed="false" style="--x:76.5%;--y:56.8%;--w:9%"><img src="./assets/img/household/dust-bag.webp" alt=""></button>
+          <button class="sprite art-button slot" type="button" data-slot="bag" aria-label="Место для детали: пылесборник" style="--x:48.3%;--y:63.4%;--w:9%"></button>
+          <button class="sprite art-button part" type="button" data-piece="tube" aria-label="Трубка" aria-pressed="false" style="--x:31%;--y:84%;--w:20%"><img src="./assets/img/household/tube.webp" alt=""></button>
+          <button class="sprite art-button slot" type="button" data-slot="tube" aria-label="Место для детали: трубка" style="--x:25.6%;--y:48.2%;--w:19.5%"></button>
+          <button class="sprite art-button part" type="button" data-piece="chimney" aria-label="Верхний патрубок" aria-pressed="false" style="--x:22%;--y:59%;--w:5%"><img src="./assets/img/household/chimney.webp" alt=""></button>
+          <button class="sprite art-button slot" type="button" data-slot="chimney" aria-label="Место для детали: верхний патрубок" style="--x:44.8%;--y:18.1%;--w:4.3%"></button>
+        </div>
+        <div class="scene-panel">
+          <details class="scene-controls">
+            <summary>Собрать пылесос</summary>
+            <div class="activity-controls"><button type="button" data-reset>Разобрать</button></div>
+          </details>
+          <p class="activity-status" role="status">Перетащи детали к контуру. Можно сначала выбрать деталь, затем её место.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./assets/scene-tools.js"></script>
+  <script src="./assets/fit-parts.js"></script>
+  <script src="./assets/page11.js"></script>
+</body>
+
+</html>

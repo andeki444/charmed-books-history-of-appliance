@@ -1,0 +1,72 @@
+/* Страница 14. */
+
+.part {
+  min-width: 34px;
+  min-height: 34px;
+  z-index: 3;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.part img { object-fit: contain; }
+.part[aria-pressed="true"] { filter: drop-shadow(0 0 4px var(--accent)); }
+.part.dragging { z-index: 8; pointer-events: none; }
+.part.placed { z-index: 2; min-width: 0; min-height: 0; pointer-events: none; }
+.part.placed[data-piece="tube"] img { transform: rotate(40deg); }
+.part.placed[data-piece="bag"], .part.placed[data-piece="chimney"] { z-index: 1; }
+.part.placed[data-piece="motor"] { z-index: 1; }
+
+.slot, .plug {
+  --hit-size: clamp(38px, 7.5cqw, 54px);
+  width: var(--hit-size);
+  height: var(--hit-size);
+  border-radius: 50%;
+  z-index: 4;
+}
+.slot::after {
+  content: "";
+  display: grid;
+  place-items: center;
+  width: clamp(15px, 4cqw, 24px);
+  aspect-ratio: 1;
+  border: 1px dashed #fff;
+  border-radius: 50%;
+  background: #0b2052b8;
+}
+.slot.is-target::after, .slot:hover::after {
+  background: var(--accent);
+  border-color: #101b32;
+}
+.slot:disabled { opacity: 0; pointer-events: none; }
+.wires path { fill: none; stroke: #ffe192; stroke-width: .52; opacity: 0; }
+.wires path.is-connected { opacity: 1; }
+.plug { z-index: 5; }
+.plug span {
+  display: block;
+  width: 14px;
+  height: 11px;
+  border-radius: 3px;
+  background: #efeae0;
+  border: 2px solid #272f3d;
+}
+.plug span::after {
+  content: "";
+  display: block;
+  margin: -7px auto 0;
+  width: 5px;
+  height: 6px;
+  border-inline: 2px solid #efeae0;
+}
+.plug.placed { z-index: 3; }
+.socket::after { opacity: .7; }
+.heat-glow {
+  height: 15%;
+  opacity: 0;
+  background: radial-gradient(ellipse, #f07022ad, #ef411447 52%, transparent 72%);
+  mix-blend-mode: screen;
+  transform: rotate(11deg);
+  transition: opacity .3s ease;
+  pointer-events: none;
+}
+.heat-glow.is-hot { opacity: 1; }

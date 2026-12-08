@@ -4,9 +4,6 @@
 document.addEventListener('DOMContentLoaded', function () {
   'use strict';
 
-  // Фиксируем прохождение главы стиральной машины
-  localStorage.setItem('done_washer', 'true');
-
   var jar = document.getElementById('jar-container');
   var lid = document.getElementById('jar-lid');
   var water = document.getElementById('jar-water');
@@ -67,6 +64,7 @@ document.addEventListener('DOMContentLoaded', function () {
     setTimeout(function () {
       jar.classList.remove('shaking');
       socks.textContent = '🧦✨';
+      BookProgress.complete(9);
       status.textContent = '🎉 Готово! Мини-стиральная машинка выстирала и прополоскала вещи!';
     }, 1100);
   });

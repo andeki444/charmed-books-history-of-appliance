@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru-RU">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Пылесос | Charmed Books</title>
+  <link rel="icon" type="image/png" href="./assets/img/icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./assets/main.css">
+  <link rel="stylesheet" href="./assets/household.css">
+  <link rel="stylesheet" href="./assets/12.css">
+  <link rel="stylesheet" href="./assets/ui.css">
+
+  <script>
+    window.addEventListener('load', function () {
+      var loader = document.getElementById('loader');
+      if (loader) loader.remove();
+    });
+  </script>
+
+  <script src="./assets/book-progress.js"></script>
+  <script src="./postMessageHandler.js"></script>
+  <script src="./assets/ui.js"></script>
+</head>
+
+<body>
+
+  <div id="loader">
+    <div class="lds-ring"><div></div><div></div><div></div><div></div></div>
+  </div>
+
+  <main>
+    <section id="content">
+      <div id="textbox">
+        <div class="content-item">
+          <h1 class="screen-reader-only">Пылесос</h1>
+          <p>Мир изобретений не стоял на месте. В 1907 году американский изобретатель Джеймс Спэнглер взял старый вентилятор, приделал к нему мотор от швейной машинки и натянул на выход наволочку вместо мешка. Получилась странная конструкция на метле. Когда он включал мотор, вентилятор засасывал воздух вместе с пылью через щетку на конце, а наволочка задерживала грязь. Это был первый портативный пылесос, который можно было держать в руках.</p>
+          <p>Устройство Спэнглера весило около двадцати килограммов — для одного человека это было тяжеловато. Но его можно было поставить на пол и возить за собой. Пылесос работал от электричества.</p>
+          <p>Спэнглер не имел денег, чтобы начать производство. Он показал свой пылесос друзьям и родственникам. Один из них, Уильям Хувер, пришел в восторг. Хувер был владельцем кожевенной мастерской и понимал, как работают механизмы. Он купил патент у Спэнглера за небольшую сумму и в 1908 году основал компанию Hoover.</p>
+          <p>Хувер сразу сделал корпус из металла вместо дерева, чтобы он не трескался. Заменил наволочку на специальный тканевый мешок, который легко снимался. Добавил колесики, чтобы пылесос можно было катить. Приделал длинный шланг и набор насадок — для пола, для щелей, для мягкой мебели. И самое главное — сделал пылесос легче. Новая модель весила восемнадцать килограммов.</p>
+          <p>В 1908 году компания Hoover выпустила первый пылесос под названием Model O. Сверху у него торчала длинная ручка, а сзади висел мешок. Внутри вращался вентилятор, который засасывал пыль через широкую насадку внизу. Управлять пылесосом было просто: включил в розетку и води по ковру.</p>
+          <p>К 1910 году пылесосы Hoover знала вся Америка. Компания открыла заводы в Европе и других странах. Цена постепенно снижалась, и средняя семья могла купить пылесос.</p>
+          <p>Уильям Хувер постоянно улучшал свои машины. В 1919 году он добавил специальную щетку, которая вращалась от воздушного потока и выбивала пыль из глубины ковра. В 1920-х годах пылесосы стали легче — около десяти килограммов. Появились модели для маленьких квартир и даже для автомобилей.</p>
+          <p>Так благодаря уборщику Джеймсу Спэнглеру и предпринимателю Уильяму Хуверу пылесос наконец пришел в каждый дом.</p>
+        </div>
+      </div>
+    </section>
+    <section id="scene" class="activity" aria-label="План комнаты" data-activity="map">
+      <div id="overflow-wrapper">
+        <div class="art map-art">
+          <img class="scene__img template-original" src="./assets/img/template/vacuum-map.jpg" alt="" draggable="false" data-initial>
+          <img class="art-background" src="./assets/img/household/robot-room.webp" alt="Карта комнаты с мебелью и свободным проходом вокруг неё">
+          <svg class="art-background route-line" viewBox="0 0 100 100" aria-hidden="true"><polyline></polyline></svg>
+          <button class="sprite art-button waypoint" type="button" data-waypoint="left" aria-label="У стула" aria-pressed="false" style="--x:22%;--y:50%"><span aria-hidden="true"></span></button>
+          <button class="sprite art-button waypoint" type="button" data-waypoint="rug" aria-label="У ковра" aria-pressed="false" style="--x:42%;--y:43%"><span aria-hidden="true"></span></button>
+          <button class="sprite art-button waypoint" type="button" data-waypoint="right" aria-label="У окна" aria-pressed="false" style="--x:73%;--y:46%"><span aria-hidden="true"></span></button>
+          <button class="sprite art-button robot" type="button" aria-label="Запустить робот-пылесос" style="--x:60.4%;--y:63.5%;--w:7.4%"><img src="./assets/img/household/robot.webp" alt=""></button>
+        </div>
+        <div class="scene-panel">
+          <details class="scene-controls">
+            <summary>Проложить маршрут</summary>
+            <div class="activity-controls"><button type="button" data-start>Запустить пылесос</button><button type="button" data-reset>Очистить маршрут</button></div>
+          </details>
+          <p class="activity-status" role="status">Отметь точки на полу в нужном порядке, затем нажми на пылесос.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./assets/scene-tools.js"></script>
+  <script src="./assets/page12.js"></script>
+</body>
+
+</html>
