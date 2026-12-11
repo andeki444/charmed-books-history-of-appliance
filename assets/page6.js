@@ -1,87 +1,113 @@
-/* ==========================================================================
-   page6.js — Плавная ручная стирка вверх-вниз по стиральной доске
-   ========================================================================== */
-document.addEventListener('DOMContentLoaded', function () {
-  'use strict';
+document.addEventListener('DOMContentLoaded', () => {
+  const closeup = document.getElementById('closeup-layer');
+  const shirt = document.getElementById('shirt');
+  const hotspot = document.getElementById('board-hotspot');
+  const open = document.getElementById('show-washboard');
+  const rub = document.getElementById('rub-shirt');
+  const hint = document.getElementById('wash-hint');
+  const progress = document.getElementById('wash-progress');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let gesture;
+  let effort = 0;
+  let offset = 0;
+  let frame = 0;
+  let alternativeStroke;
+  let done = false;
 
-  var hotspot = document.getElementById('board-hotspot');
-  var bgRiver = document.getElementById('bg-river');
-  var closeup = document.getElementById('closeup-layer');
-  var shirt = document.getElementById('shirt');
-  var hint = document.getElementById('wash-hint');
-
-  var washProgress = 0;
-  var phase = 0; // фаза для плавного движения вверх-вниз по синусоиде
-  var completed = false;
-  var lastX = null;
-  var lastY = null;
-  hotspot.tabIndex = 0;
-  hotspot.setAttribute('role', 'button');
-  shirt.tabIndex = -1;
-  shirt.setAttribute('role', 'button');
-
-  function openWashboard() {
+  function openWashboard(event) {
+    closeup.inert = false;
     closeup.classList.add('active');
-    shirt.tabIndex = 0;
+    open.hidden = hotspot.hidden = true;
+    rub.hidden = progress.hidden = false;
+    hint.textContent = 'Зажмите футболку и ведите её вверх-вниз по доске';
+    if (event.detail === 0) shirt.focus({ preventScroll: true });
+  }
+  open.addEventListener('click', openWashboard);
+  hotspot.addEventListener('click', openWashboard);
+
+  function render() {
+    frame = 0;
+    shirt.style.setProperty('--stroke', offset + 'px');
+    shirt.style.setProperty('--stroke-x', -offset * .18 + 'px');
+    shirt.style.setProperty('--fold-angle', offset * .027 + 'deg');
+  }
+  function queueRender() {
+    if (!frame) frame = requestAnimationFrame(render);
   }
 
-  if (hotspot) hotspot.addEventListener('click', openWashboard);
-  hotspot.addEventListener('keydown', function (event) {
-    if (event.key !== 'Enter' && event.key !== ' ') return;
-    event.preventDefault();
-    openWashboard();
-    shirt.focus({ preventScroll: true });
+  function endStroke() {
+    const pointer = gesture?.id;
+    gesture = null;
+    if (pointer != null && shirt.hasPointerCapture(pointer)) shirt.releasePointerCapture(pointer);
+    shirt.classList.remove('scrubbing');
+    offset = 0;
+    queueRender();
+    finishWash();
+  }
+
+  function finishWash() {
+    if (done || effort < 1) return;
+    done = true;
+    shirt.disabled = rub.disabled = true;
+    hint.textContent = 'Футболка выстирана';
+    BookProgress.complete(6);
+  }
+
+  function addEffort(amount, range) {
+    effort = Math.min(1, effort + amount / (range * 8));
+    progress.value = Math.round(effort * 100);
+    if (!gesture) finishWash();
+  }
+
+  function rangeOfMotion() {
+    return Math.max(20, Math.min(54, closeup.clientWidth * .085));
+  }
+  function alongBoard(event) {
+    return event.clientY - event.clientX * .18;
+  }
+
+  shirt.addEventListener('pointerdown', event => {
+    if (done || gesture || event.button !== 0 || !event.isPrimary) return;
+    alternativeStroke?.cancel();
+    gesture = { id: event.pointerId, last: alongBoard(event), range: rangeOfMotion(), moved: false };
+    shirt.setPointerCapture(event.pointerId);
   });
-  if (bgRiver) bgRiver.addEventListener('click', openWashboard);
+  shirt.addEventListener('pointermove', event => {
+    if (gesture?.id !== event.pointerId || effort >= 1) return;
+    const axis = alongBoard(event);
+    const delta = axis - gesture.last;
+    if (Math.abs(delta) < (gesture.moved ? 2 : 8)) return;
+    if (!gesture.moved) shirt.classList.add('scrubbing');
+    gesture.moved = true;
+    gesture.last = axis;
+    const next = Math.max(-gesture.range, Math.min(gesture.range, offset + delta));
+    const distance = Math.abs(next - offset);
+    offset = next;
+    queueRender();
+    addEffort(distance, gesture.range);
+  });
+  for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    shirt.addEventListener(event, pointer => {
+      if (gesture?.id === pointer.pointerId) endStroke();
+    });
+  }
+  window.addEventListener('blur', endStroke);
 
-  function onRubMove(clientX, clientY) {
-    if (completed || !closeup.classList.contains('active')) return;
-
-    if (lastX !== null && lastY !== null) {
-      var dist = Math.hypot(clientX - lastX, clientY - lastY);
-      if (dist > 2) {
-        // Увеличиваем прогресс стирки и фазу синусоиды
-        washProgress = Math.min(100, washProgress + dist * 0.12);
-        phase += dist * 0.06;
-
-        // Плавное движение футболки ВВЕРХ-ВНИЗ вдоль наклона доски (без дерганий!)
-        var moveY = Math.sin(phase) * 28; // амплитуда вверх-вниз 28px
-        var moveX = Math.sin(phase) * -4; // легкий наклон вдоль оси доски
-        var rot = Math.cos(phase) * 2.5;
-
-        shirt.style.transform = 'translate(' + moveX.toFixed(1) + 'px, ' + moveY.toFixed(1) + 'px) rotate(' + rot.toFixed(1) + 'deg)';
-        hint.textContent = 'Стираем на доске... (' + Math.round(washProgress) + '%)';
-
-        if (washProgress >= 100 && !completed) {
-          completed = true;
-          shirt.style.transform = 'translate(0, 0) scale(1.04)';
-          shirt.style.filter = 'drop-shadow(0 0 18px #ffffff) brightness(1.12)';
-          hint.textContent = '✨ Бельё выстирано! Можете нажать «Читать далее →»';
-          BookProgress.complete(6);
-        }
-      }
+  function rubOnce() {
+    if (done || gesture || alternativeStroke?.playState === 'running') return;
+    const range = rangeOfMotion();
+    if (!reduced.matches) {
+      alternativeStroke = shirt.animate([
+        { transform: 'none' },
+        { transform: `translate(${range * .18}px, ${-range}px) rotate(-1deg)` },
+        { transform: `translate(${range * -.18}px, ${range}px) rotate(1deg)` },
+        { transform: 'none' }
+      ], { duration: 540, easing: 'ease-in-out' });
+      alternativeStroke.onfinish = () => addEffort(range * 2, range);
+    } else {
+      addEffort(range * 2, range);
     }
-    lastX = clientX;
-    lastY = clientY;
   }
-
-  window.addEventListener('mousemove', function (e) {
-    onRubMove(e.clientX, e.clientY);
-  });
-  shirt.addEventListener('keydown', function (event) {
-    if (event.key !== 'Enter' && event.key !== ' ') return;
-    event.preventDefault();
-    onRubMove(0, 0);
-    onRubMove(180, 0);
-  });
-
-  window.addEventListener('touchmove', function (e) {
-    if (!closeup.classList.contains('active') || !closeup.contains(e.target)) return;
-    e.preventDefault();
-    onRubMove(e.touches[0].clientX, e.touches[0].clientY);
-  }, { passive: false });
-
-  window.addEventListener('keydown', function (e) {
-    if (e.key === 'r' || e.key === 'R' || e.key === 'к' || e.key === 'К') window.location.reload();
-  });
+  rub.addEventListener('click', rubOnce);
+  shirt.addEventListener('click', event => { if (event.detail === 0) rubOnce(); });
 });

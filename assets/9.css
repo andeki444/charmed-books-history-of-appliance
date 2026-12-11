@@ -1,176 +1,109 @@
-/* ==========================================================================
-   9.css — Сделай сам: Мини-стиральная машинка
-   ========================================================================== */
+body, #content { background: #121212; }
+#textbox h3 { color: #fff; margin-bottom: 16px; }
+#textbox p { color: #d4d4d8; margin-bottom: 16px; }
 
-body, #content { background-color: #121212; }
-#textbox { align-items: flex-start; max-width: 620px; }
-#textbox h3 { color: #ffffff; font-family: "Montserrat", sans-serif; font-size: clamp(18px, 1.8vw, 26px); margin-bottom: 18px; }
-#textbox p { color: #d4d4d8; font-family: "Montserrat", sans-serif; font-size: clamp(12px, 1.0vw, 15px); line-height: 1.6; margin-bottom: 16px; }
-
-.diy-btn-home {
-  display: inline-block;
-  margin-top: 14px;
-  padding: 12px 20px;
-  background: #16a34a;
-  color: #ffffff;
-  text-decoration: none;
-  font-family: "Montserrat", sans-serif;
-  font-weight: 600;
-  font-size: 14px;
-  border-radius: 12px;
-  transition: transform 0.2s ease, background 0.2s ease;
-}
-.diy-btn-home:hover { background: #15803d; transform: translateY(-2px); }
-
-#diy-washer-board {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at center, #0c1938 0%, #030712 100%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 6%;
-  gap: 18px;
-  font-family: "Montserrat", sans-serif;
-}
-
-#diy-washer-title {
-  color: #ffffff;
-  font-size: clamp(14px, 1.2vw, 18px);
-  font-weight: 700;
-  text-align: center;
-}
-
-/* Прозрачная банка / контейнер */
 #jar-container {
-  width: 46%;
-  height: 48%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   position: relative;
+  width: min(62%, 310px);
+  aspect-ratio: .85;
+  transform-origin: center 68%;
 }
-
 #jar-lid {
-  width: 86%;
-  height: 12%;
-  background: #f59e0b;
-  color: #111827;
-  font-size: 11px;
-  font-weight: 700;
-  border-radius: 10px 10px 4px 4px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  position: absolute;
+  z-index: 4;
+  inset: 0 0 auto;
+  height: 15%;
+  border: 2px solid #e1e6f0;
+  border-radius: 12% 12% 10% 10% / 30% 30% 20% 20%;
+  background: repeating-linear-gradient(90deg, #adb6c8 0 2px, #c8ceda 2px 5px);
   opacity: 0;
-  transform: translateY(-25px);
-  transition: all 0.35s ease;
-  z-index: 5;
+  transform: translateY(-30%);
+  transition: transform 230ms ease-out, opacity 180ms ease-out;
 }
-
-#jar-lid.closed {
-  opacity: 1;
-  transform: translateY(0);
-}
-
+#jar-lid.closed { opacity: 1; transform: translateY(0); }
 #jar-body {
-  width: 80%;
-  height: 88%;
-  border: 4px solid #94a3b8;
-  border-top: 2px solid #cbd5e1;
-  border-radius: 8px 8px 28px 28px;
-  background: rgba(255, 255, 255, 0.06);
-  position: relative;
+  position: absolute;
+  inset: 11% 3% 0;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border: clamp(3px, .9cqw, 5px) solid #cdd8ec;
+  border-radius: 14% 14% 23% 23% / 8% 8% 15% 15%;
+  background: #142653;
+  box-shadow: inset 4px 0 #ffffff28, inset -5px 0 #e7efff19;
 }
-
+#jar-body::before {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  left: 8%;
+  top: 12%;
+  bottom: 12%;
+  width: 1px;
+  background: #d7e5ff55;
+}
 #jar-water {
   position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 0%;
-  background: linear-gradient(180deg, rgba(56, 189, 248, 0.75) 0%, rgba(2, 132, 199, 0.9) 100%);
-  transition: height 0.5s ease, background 0.5s ease;
-  z-index: 1;
+  inset: 33% -5% -5%;
+  background: #4269a5;
+  border-top: 3px solid #a9c5f4;
+  border-radius: 12% 12% 0 0 / 8% 8% 0 0;
+  transform: translateY(104%);
+  transform-origin: bottom center;
+  transition: transform 420ms ease-out, background-color 420ms ease-out;
 }
-
-#jar-water.filled {
-  height: 68%;
-}
-
-#jar-water.clean-rinse {
-  background: linear-gradient(180deg, rgba(125, 211, 252, 0.65) 0%, rgba(14, 165, 233, 0.85) 100%);
-}
-
+#jar-water.filled { transform: translateY(0); }
+#jar-water.clean-rinse { background: #7297cb; }
 #jar-socks {
-  font-size: clamp(28px, 3.5vw, 48px);
-  z-index: 3;
+  position: absolute;
+  z-index: 2;
+  left: 13%;
+  width: 74%;
+  height: auto;
+  bottom: 12%;
   opacity: 0;
-  transform: translateY(-40px);
-  transition: all 0.4s ease;
+  transform: translateY(-65%) rotate(-12deg);
+  transition: opacity 260ms ease-out, transform 380ms ease-out;
 }
-
-#jar-socks.dropped {
-  opacity: 1;
-  transform: translateY(15px);
-}
+#jar-socks.dropped { opacity: 1; transform: translateY(0) rotate(-8deg); }
 
 #jar-foam {
   position: absolute;
-  top: 24%;
-  font-size: clamp(20px, 2.2vw, 32px);
-  z-index: 4;
+  inset: 22% 12% 23%;
+  z-index: 3;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 240ms ease-out;
 }
-
-#jar-container.shaking {
-  animation: shakeJar 0.11s infinite linear;
+#jar-foam.visible { opacity: 1; }
+#jar-foam i {
+  position: absolute;
+  left: var(--bubble-x);
+  top: var(--bubble-y);
+  width: var(--bubble-width, 13%);
+  aspect-ratio: 1;
+  border: 1.5px solid #e8f0ff;
+  border-radius: 50%;
 }
+#jar-foam i:nth-child(1) { --bubble-x: 9%; --bubble-y: 26%; --bubble-width: 20%; }
+#jar-foam i:nth-child(2) { --bubble-x: 32%; --bubble-y: 18%; }
+#jar-foam i:nth-child(3) { --bubble-x: 56%; --bubble-y: 37%; --bubble-width: 23%; }
+#jar-foam i:nth-child(4) { --bubble-x: 79%; --bubble-y: 10%; }
+#jar-foam i:nth-child(5) { --bubble-x: 70%; --bubble-y: 71%; --bubble-width: 10%; }
 
-@keyframes shakeJar {
-  0% { transform: translate(0, 0) rotate(0deg); }
-  25% { transform: translate(-8px, -6px) rotate(-5deg); }
-  50% { transform: translate(8px, 5px) rotate(5deg); }
-  75% { transform: translate(-6px, 4px) rotate(-3deg); }
-  100% { transform: translate(6px, -4px) rotate(3deg); }
+#jar-container.shaking { animation: jar-rock 460ms ease-in-out 3; }
+.shaking #jar-water { animation: water-slosh 460ms ease-in-out 3; }
+.shaking #jar-socks { animation: laundry-tumble 460ms ease-in-out 3; }
+
+@keyframes jar-rock {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: translateX(2%) rotate(5deg); }
+  75% { transform: translateX(-2%) rotate(-5deg); }
 }
-
-#diy-controls {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  width: 88%;
+@keyframes water-slosh {
+  0%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-3%) skewY(-6deg); }
+  75% { transform: translateY(-3%) skewY(6deg); }
 }
-
-.w-btn {
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid #38bdf8;
-  background: #0284c7;
-  color: #ffffff;
-  font-family: "Montserrat", sans-serif;
-  font-weight: 600;
-  font-size: clamp(10px, 0.85vw, 13px);
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.w-btn:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-  background: #1e293b;
-  border-color: #475569;
-}
-
-#diy-washer-status {
-  color: #7dd3fc;
-  font-size: clamp(11px, 0.95vw, 14px);
-  font-weight: 600;
-  text-align: center;
+@keyframes laundry-tumble {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  25% { transform: translate(4%, -17%) rotate(14deg); }
+  68% { transform: translate(-8%, -6%) rotate(-26deg); }
 }

@@ -7,12 +7,12 @@
   <title>История бытовой техники — Стиральная машина (Часть 2)</title>
   <link rel="icon" type="image/png" href="./assets/img/icon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/book-fonts.css">
 
   <link rel="stylesheet" href="./assets/main.css">
   <link rel="stylesheet" href="./assets/7.css">
+  <link rel="stylesheet" href="./assets/story-layout.css">
+  <link rel="stylesheet" href="./assets/activity-ui.css">
   <link rel="stylesheet" href="./assets/ui.css">
 
   <script>
@@ -62,8 +62,9 @@
     </section>
 
     <!-- ПРАВАЯ СТРАНИЦА: СЦЕНА МАШИНЫ THOR -->
-    <div id="scene">
+    <div id="scene" class="activity">
       <div id="overflow-wrapper">
+        <div class="art thor-art">
         
         <!-- 6 отдельных волн вибрации -->
         <img class="scene__img thor-wave" id="twave-1" src="./assets/img/page-7/wave-3.png" alt="Волна 1">
@@ -74,15 +75,22 @@
         <img class="scene__img thor-wave" id="twave-6" src="./assets/img/page-7/wave-6.png" alt="Волна 6">
 
         <!-- Машина Thor и бабл -->
-        <img class="scene__img autotrim" id="thor-washer" src="./assets/img/page-7/thor-washer.png" alt="Машина Thor">
-        <img class="scene__img autotrim" id="bubble-hold" src="./assets/img/page-7/bubble-hold.png" alt="Удерживайте кнопку">
+        <img class="scene__img" id="thor-washer" src="./assets/img/page-7/thor-washer.png" alt="Машина Thor" draggable="false">
+        <img class="scene__img" id="bubble-hold" src="./assets/img/page-7/bubble-hold.png" alt="Удерживайте кнопку" draggable="false">
 
         <!-- Персонажи -->
         <img class="scene__img autotrim" id="woman-left" src="./assets/img/page-7/woman-left.png" alt="Женщина с бельем">
         <img class="scene__img autotrim" id="woman-right" src="./assets/img/page-7/woman-right.png" alt="Женщина">
 
-        <div id="motor-status">Удерживайте машинку или бабл, чтобы запустить мотор (0%)</div>
-
+        </div>
+        <div class="scene-panel">
+          <h2>Мотор Thor</h2>
+          <p id="motor-status" class="activity-status" role="status">Удерживайте кнопку, пока мотор не раскрутит барабан</p>
+          <progress id="motor-progress" class="activity-progress" max="100" value="0" aria-label="Разгон мотора"></progress>
+          <div class="scene-controls">
+            <button type="button" class="primary-action" id="hold-motor" aria-describedby="motor-status">Запустить мотор</button>
+          </div>
+        </div>
       </div>
     </div>
 

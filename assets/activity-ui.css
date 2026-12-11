@@ -1,0 +1,119 @@
+/* Подписи и управление интерактивами книги. Положение рисунков задают стили страниц. */
+#scene.activity, #scene .scene-panel {
+  --activity-text: #f0f1f3;
+  --activity-muted: #b7bdc8;
+  --activity-line: #ffffff29;
+  --activity-ink: #161719;
+  --activity-focus: #90b8ff;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+.scene-panel {
+  display: grid;
+  gap: 12px;
+  padding: clamp(12px, 2.8vw, 20px);
+  color: var(--activity-text);
+  background: var(--activity-ink);
+  border-block-start: 1px solid var(--activity-line);
+  font-size: .9375rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.scene-panel :is(h2, p) { margin: 0; }
+.scene-panel h2 { font-size: 1.0625rem; font-weight: 600; }
+.scene-panel .activity-status { color: var(--activity-muted); max-width: 62ch; }
+
+.scene-controls, .scene-end-actions, .diy-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.scene-panel :is(button, select, .scene-action) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--activity-line);
+  border-radius: 6px;
+  background: #222427;
+  color: var(--activity-text);
+  font: 500 .875rem/1.3 "Inter", Arial, sans-serif;
+  text-decoration: none;
+  transition: background-color 140ms ease-out, border-color 140ms ease-out;
+}
+
+.scene-panel select { display: block; width: 100%; padding-inline-end: 8px; color-scheme: dark; }
+.scene-panel :is(button, .scene-action):not(:disabled):hover { background: #2e3135; border-color: #ffffff55; }
+.scene-panel :is(button, select):not(:disabled), .scene-panel .scene-action { cursor: pointer; }
+.scene-panel :is(button, select):disabled { opacity: .48; }
+.scene-panel :is(.primary-action, [data-start]), .scene-panel .step-action[aria-current="step"] {
+  color: #141618;
+  background: #f0f1f3;
+  border-color: transparent;
+}
+.scene-panel :is(.primary-action, [data-start]):not(:disabled):hover,
+.scene-panel .step-action[aria-current="step"]:not(:disabled):hover { background: #d7e5fc; }
+
+.scene-panel :focus-visible, .art :focus-visible {
+  outline: 2px solid var(--activity-focus, #90b8ff);
+  outline-offset: 3px;
+}
+
+.activity-progress {
+  width: min(100%, 20rem);
+  height: 6px;
+  border: 0;
+  border-radius: 3px;
+  accent-color: var(--activity-focus);
+}
+
+#textbox .diy-btn-home {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #ebeff8;
+  font: 500 1rem/1.45 "Inter", Arial, sans-serif;
+  text-decoration: underline;
+  text-decoration-color: #ffffff77;
+  text-underline-offset: .25em;
+}
+#textbox .diy-btn-home:hover { text-decoration-color: currentColor; }
+#textbox .diy-btn-home:focus-visible { outline: 2px solid #90b8ff; outline-offset: 4px; }
+
+#scene .experiment-art {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(12px, 4%, 24px);
+  padding: clamp(16px, 5%, 32px);
+  background: #092d76;
+  color: #f0f1f3;
+  text-align: center;
+  container-type: inline-size;
+}
+.experiment-art h2 { margin: 0; font-size: clamp(1.125rem, 3.75cqw, 1.5rem); font-weight: 600; }
+.experiment-art p { margin: 0; font-size: .875rem; line-height: 1.35; }
+
+.diy-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.diy-steps button { width: 100%; text-align: left; }
+.step-number { margin-inline-end: 8px; font-variant-numeric: tabular-nums; }
+
+.scene-panel [hidden], .scene-panel[hidden], .art [hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  #scene *, #scene *::before, #scene *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

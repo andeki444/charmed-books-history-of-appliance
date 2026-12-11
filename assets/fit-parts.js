@@ -1,6 +1,6 @@
 /* Перетаскивание и установка деталей, без сценических ресурсов. */
 function fitPieces(scene, { onPlace, onFinish }) {
-  const { art, original, controls, status, reset, instruction, showOriginal, getPosition, setPosition } = scene;
+  const { art, original, status, reset, instruction, showOriginal, getPosition, setPosition } = scene;
   const pieces = [...art.querySelectorAll('[data-piece]')];
   const slots = [...art.querySelectorAll('[data-slot]')];
   const startingStyles = pieces.map(piece => piece.style.cssText);
@@ -15,7 +15,7 @@ function fitPieces(scene, { onPlace, onFinish }) {
     pieces.forEach(item => item.setAttribute('aria-pressed', String(item === selected)));
     slots.forEach(slot => slot.classList.toggle('is-target', slot.dataset.slot === selected?.dataset.piece));
     if (selected) {
-      status.textContent = 'Выбрано: ' + selected.getAttribute('aria-label').toLowerCase() + '. Нажми на место для детали.';
+      status.textContent = 'Выбрано: ' + selected.getAttribute('aria-label').toLowerCase() + '. Нажмите на место детали';
     } else if (piece) {
       status.textContent = instruction;
     }
@@ -24,7 +24,7 @@ function fitPieces(scene, { onPlace, onFinish }) {
   function place(piece, slot) {
     if (!piece || slot.disabled) return;
     if (piece.dataset.piece !== slot.dataset.slot) {
-      status.textContent = 'Эта деталь сюда не подходит. Найди подходящее место.';
+      status.textContent = 'Эта деталь сюда не подходит. Выберите другой контур';
       return;
     }
     setPosition(piece, getPosition(slot));
@@ -38,10 +38,10 @@ function fitPieces(scene, { onPlace, onFinish }) {
     onPlace?.(piece);
     if (count === pieces.length) {
       onFinish();
-      (controls.open ? reset : controls.querySelector('summary')).focus({ preventScroll: true });
+      reset.focus({ preventScroll: true });
     } else {
-      status.textContent = `На месте ${count} из ${pieces.length}. Выбери следующую деталь.`;
-      pieces.find(item => !item.disabled).focus();
+      status.textContent = `Установлено ${count} из ${pieces.length}. Выберите следующую деталь`;
+      pieces.find(item => !item.disabled).focus({ preventScroll: true });
     }
   }
 
@@ -78,7 +78,14 @@ function fitPieces(scene, { onPlace, onFinish }) {
     drag = null;
     piece.style.removeProperty('transform');
     piece.classList.remove('dragging');
-    if (!moved) return;
+    if (!moved) {
+      // Быстрое касание после перетаскивания может не синтезировать click.
+      if (event.type === 'pointerup' && event.pointerType === 'touch') {
+        ignoreClick = true;
+        select(piece);
+      }
+      return;
+    }
     ignoreClick = true;
     if (event.type !== 'pointerup') return;
     const point = document.elementFromPoint(event.clientX, event.clientY);
@@ -86,18 +93,25 @@ function fitPieces(scene, { onPlace, onFinish }) {
     if (slot && art.contains(slot)) {
       place(piece, slot);
     } else {
-      status.textContent = 'Подведи деталь к круглой отметке и отпусти.';
+      status.textContent = 'Подведите деталь к отметке и отпустите';
     }
   }
 
-  slots.forEach(slot => slot.addEventListener('click', (event) => {
-    if (ignoreClick && event.detail) {
-      ignoreClick = false;
-      return;
-    }
+  function activateSlot(slot) {
     if (selected) place(selected, slot);
-    else status.textContent = 'Сначала выбери деталь.';
-  }));
+    else status.textContent = 'Сначала выберите деталь';
+  }
+
+  slots.forEach(slot => {
+    slot.addEventListener('pointerup', event => {
+      if (event.pointerType !== 'touch' || ignoreClick) return;
+      ignoreClick = true;
+      activateSlot(slot);
+    });
+    slot.addEventListener('click', event => {
+      if (!ignoreClick || !event.detail) activateSlot(slot);
+    });
+  });
   art.addEventListener('pointerdown', () => { ignoreClick = false; }, true);
 
   reset.addEventListener('click', () => {

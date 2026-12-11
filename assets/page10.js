@@ -25,7 +25,7 @@
     running = true;
     original.hidden = true;
     start.disabled = true;
-    status.textContent = 'Мехи сжимаются и расправляются. Пылесос собирает мусор…';
+    status.textContent = 'Мехи сжимаются и расправляются. Пылесос собирает мусор';
     for (const index of order) {
       const item = items[index];
       const [x, y] = getPosition(item);
@@ -45,12 +45,13 @@
     finished = true;
     running = false;
     reset.hidden = false;
-    status.textContent = 'Чисто! Мехи создали поток воздуха, и в комнате остался только пылесос.';
+    start.hidden = true;
+    status.textContent = 'Поток воздуха затянул мусор в пылесос';
     BookProgress.complete(10);
   }
 
   setPosition(pump, home);
-  art.addEventListener('click', clean);
+  pump.addEventListener('click', clean);
   start.addEventListener('click', clean);
   reset.addEventListener('click', () => {
     items.forEach(item => { item.hidden = false; });
@@ -59,6 +60,7 @@
     showOriginal();
     finished = false;
     reset.hidden = true;
+    start.hidden = false;
     start.disabled = false;
     status.textContent = instruction;
     start.focus();

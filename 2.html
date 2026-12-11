@@ -7,12 +7,12 @@
   <title>История бытовой техники — Холодильник (Часть 1)</title>
   <link rel="icon" type="image/png" href="./assets/img/icon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/book-fonts.css">
 
   <link rel="stylesheet" href="./assets/main.css">
   <link rel="stylesheet" href="./assets/2.css">
+  <link rel="stylesheet" href="./assets/story-layout.css">
+  <link rel="stylesheet" href="./assets/activity-ui.css">
   <link rel="stylesheet" href="./assets/ui.css">
 
   <script>
@@ -54,16 +54,18 @@
     </section>
 
     <!-- ПРАВАЯ СТРАНИЦА: СЦЕНА ПЕЩЕРЫ -->
-    <div id="scene">
+    <div id="scene" class="activity">
       <div id="overflow-wrapper">
-        <img class="scene__img" id="bg-cave" src="./assets/img/page-2/bg-cave.png" alt="Пещера">
-
-        <!-- Подсказка и зона сброса льда над мясом и рыбой -->
-        <div id="drop-zone" title="Перетащите лёд сюда"></div>
-        <div id="ice-hint">Перетащите лёд к продуктам в погреб!</div>
-
-        <!-- Перетаскиваемый кусок льда -->
-        <img class="scene__img autotrim" id="ice" src="./assets/img/page-2/ice.png" alt="Кусок льда">
+        <div class="art">
+          <img class="scene__img" id="bg-cave" src="./assets/img/page-2/bg-cave.png" alt="Пещера">
+          <div id="drop-zone" aria-hidden="true"></div>
+          <button type="button" class="scene__img" id="ice" aria-label="Положить лёд в погреб" aria-describedby="ice-hint">
+            <img src="./assets/img/page-2/ice.png" alt="" draggable="false">
+          </button>
+        </div>
+        <div class="scene-panel">
+          <p id="ice-hint" class="activity-status" role="status">Перетащите лёд в обведённое место рядом с продуктами</p>
+        </div>
       </div>
     </div>
 

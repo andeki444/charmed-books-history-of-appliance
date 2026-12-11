@@ -1,0 +1,104 @@
+/* Пропорции разворотов «Дома изобретений». Слои сцен заданы в постраничных стилях. */
+main {
+  align-self: flex-start;
+  height: calc(100dvh - 56px);
+}
+
+#UI__next-page-button { touch-action: manipulation; }
+
+#content {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+#textbox {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 46rem;
+  padding: clamp(24px, 4vw, 80px);
+  font-family: "Inter", Arial, sans-serif;
+}
+
+#textbox :is(h1, h2, h3, p, li) {
+  font-family: inherit;
+}
+
+#textbox :is(p, li) {
+  font-size: clamp(1rem, 1.28vw, 1.5rem);
+}
+
+#scene {
+  align-self: flex-start;
+  width: min(60%, calc(100dvh - 56px));
+  height: auto;
+}
+
+#scene.activity {
+  display: block;
+  align-self: stretch;
+  overflow-y: auto;
+  aspect-ratio: auto;
+}
+
+#scene.activity #overflow-wrapper {
+  position: relative;
+  width: min(100%, max(300px, calc(100dvh - var(--scene-clearance, 190px))));
+  margin-inline: auto;
+}
+
+#scene.activity .art {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+}
+
+@media (orientation: portrait), (max-width: 760px), (max-height: 500px) and (pointer: coarse) {
+  main {
+    box-sizing: border-box;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding-block: 48px 20px;
+    overflow-y: auto;
+  }
+
+  #content {
+    flex: none;
+    width: 100%;
+    margin-bottom: 0;
+    overflow-y: visible;
+  }
+
+  #textbox {
+    padding: clamp(20px, 4vw, 40px) clamp(16px, 4vw, 40px);
+  }
+
+  #scene {
+    order: -1;
+    align-self: center;
+    width: 100%;
+  }
+
+  #scene.activity {
+    align-self: center;
+    overflow-y: visible;
+  }
+  #scene.activity #overflow-wrapper { width: 100%; }
+}
+
+@media (orientation: landscape) and (max-width: 760px),
+       (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  #scene { width: min(100%, max(300px, calc(100dvh - 104px))); }
+}
+
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 560px) and (max-width: 760px),
+       (orientation: landscape) and (max-height: 500px) and (min-width: 560px) and (pointer: coarse) {
+  #scene.activity { width: min(100%, 48rem); }
+  #scene.activity #overflow-wrapper {
+    display: grid;
+    grid-template-columns: min(46%, max(232px, calc(100dvh - 104px))) minmax(0, 1fr);
+    align-items: center;
+  }
+}

@@ -13,24 +13,36 @@ body {
 }
 
 main {
+  box-sizing: border-box;
   width: 100vw;
-  height: 100vh;
+  height: calc(100dvh - 56px);
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-self: flex-start;
+  justify-content: safe center;
   align-items: center;
   overflow: hidden;
+  padding-top: 48px;
 }
 
-/* Точная пропорция макета 852 / 477 = 1.786 */
+.cover-art {
+  position: relative;
+  width: min(100%, calc((100dvh - 96px) * (852 / 477)));
+  flex-shrink: 0;
+  container-type: inline-size;
+}
+.cover-art.opening-story {
+  transform: scale(1.18);
+  opacity: 0;
+  transition: transform .55s cubic-bezier(.4, 0, .2, 1), opacity .5s ease;
+}
+
 #scene {
-  position: relative !important;
-  width: min(100vw, calc(100vh * (852 / 477))) !important;
-  height: min(100vh, calc(100vw * (477 / 852))) !important;
-  max-width: none !important;
-  max-height: none !important;
-  aspect-ratio: 852 / 477 !important;
-  margin: auto !important;
-  flex-shrink: 0 !important;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  aspect-ratio: 852 / 477;
 }
 
 #overflow-wrapper {
@@ -62,41 +74,65 @@ main {
   pointer-events: none;
 }
 
-#signboard {
-  width: 100%;
-  height: 100%;
-  object-fit: fill;
-  display: block;
+/* Рамка обрезает прозрачные поля оригинального PNG одинаково в демо и при открытии файла. */
+#signboard-box, .appliance, .cover-animal {
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  background: transparent;
 }
+
+.cover-sprite {
+  position: absolute;
+  left: var(--sprite-x);
+  top: var(--sprite-y);
+  width: var(--sprite-w);
+  height: var(--sprite-h);
+  max-width: none;
+  object-fit: fill;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+#signboard-box { --sprite-x: 0%; --sprite-y: -42.1634%; --sprite-w: 112.3137%; --sprite-h: 211.9205%; }
+#tv { --sprite-x: -25.3521%; --sprite-y: -43.1907%; --sprite-w: 150.2347%; --sprite-h: 175.4864%; }
+#vacuum { --sprite-x: -22.8346%; --sprite-y: -22.9752%; --sprite-w: 167.3228%; --sprite-h: 136.3636%; }
+#washer { --sprite-x: -22.6866%; --sprite-y: -23.8426%; --sprite-w: 153.1343%; --sprite-h: 146.5278%; }
+#toaster { --sprite-x: -66.875%; --sprite-y: -142.1488%; --sprite-w: 260.625%; --sprite-h: 324.7934%; }
+#microwave { --sprite-x: -70.3196%; --sprite-y: -95.8621%; --sprite-w: 248.4018%; --sprite-h: 304.1379%; }
+#fridge { --sprite-x: -27.8736%; --sprite-y: -18.7702%; --sprite-w: 172.7011%; --sprite-h: 135.5987%; }
+#cat { --sprite-x: -98.3784%; --sprite-y: -96.3636%; --sprite-w: 302.1622%; --sprite-h: 249.0909%; }
+#dog { --sprite-x: -21.1538%; --sprite-y: -36.3415%; --sprite-w: 147.0085%; --sprite-h: 171.9512%; }
 
 #signboard-text {
   position: absolute;
-  left: 28%;
-  top: 52%; /* Опустили ниже, чтобы встать по центру черной таблички */
-  width: 60%;
+  left: 10.1%;
+  top: 54%;
+  translate: 0 -50%;
+  width: 23.8%;
   color: #ffffff;
   text-align: left;
   z-index: 6;
 }
 
-#signboard-text h2 {
-  margin: 0 0 0.9vw 0;
+#signboard-text h1 {
+  margin: 0 0 .58cqw;
   font-family: "Neucha", cursive, sans-serif;
-  font-size: clamp(20px, 4.0vw, 40px);
+  font-size: 2.25cqw;
   font-weight: 400;
-  letter-spacing: 2px;
-  line-height: 1.1;
+  letter-spacing: 0;
+  line-height: 1.08;
+  white-space: nowrap;
   color: #ffffff;
 }
 
 #signboard-text p {
   margin: 0;
   font-family: "Montserrat", "Montserrat Alternates", Arial, sans-serif;
-  font-size: clamp(7px, 0.82vw, 14px);
+  font-size: 1.02cqw;
   font-weight: 400;
-  line-height: 1.42;
-  letter-spacing: 0.2px;
-  color: #e2e8f0;
+  line-height: 1.28;
+  color: #fff;
 }
 
 /* 3. Бытовая техника */
@@ -113,7 +149,7 @@ main {
   z-index: 25 !important;
 }
 
-.appliance:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+:is(.appliance, .cover-animal):focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .appliance[data-status] { filter: brightness(.8); }
 .appliance-status {
   position: absolute;
@@ -281,4 +317,62 @@ main {
   z-index: 30;
   pointer-events: none;
   white-space: nowrap;
+}
+
+.phone-stories { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  #cat, #dog, #bee, .wing { animation: none; }
+  .appliance { transition: none; }
+}
+
+@media (max-width: 800px), (max-height: 520px) and (pointer: coarse) {
+  main {
+    justify-content: flex-start;
+    padding-block: 48px 16px;
+    overflow-y: auto;
+  }
+  .cover-art { width: min(100%, 760px); }
+  #signboard-text {
+    position: static;
+    translate: none;
+    width: auto;
+  }
+  #signboard-text h1 {
+    position: absolute;
+    left: 10.1%;
+    top: 30.23cqw;
+    translate: 0 -50%;
+    margin: 0;
+    font-size: 2.25cqw;
+    z-index: 6;
+  }
+  #signboard-text p {
+    max-width: 42rem;
+    padding: 14px 16px 0;
+    margin-inline: auto;
+    font: 400 1rem/1.45 "Montserrat", Arial, sans-serif;
+  }
+  .phone-stories {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: min(calc(100% - 32px), 42rem);
+    margin: 14px auto 0;
+    font: 600 .85rem/1.3 "Montserrat", sans-serif;
+  }
+  .phone-stories a {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    min-height: 48px;
+    padding: 6px 9px;
+    border: 1px solid #ffffff59;
+    border-radius: 7px;
+    background: #111827;
+    color: #fff;
+    text-decoration: none;
+  }
+  .phone-story-status { color: #9af4af; }
+  .completed-badge { display: none; }
 }

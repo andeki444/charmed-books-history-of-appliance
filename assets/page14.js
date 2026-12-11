@@ -7,7 +7,7 @@ fitPieces(toasterCircuit, {
   },
   onFinish() {
     toasterCircuit.showOriginal("toaster-connected.jpg");
-    toasterCircuit.status.textContent = "Все спирали подключены и нагрелись. Можно читать дальше.";
+    toasterCircuit.status.textContent = "Все три спирали нагрелись";
     BookProgress.complete(14);
   }
 });

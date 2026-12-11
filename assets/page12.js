@@ -1,5 +1,5 @@
 (() => {
-  const { art, original, status, start, reset, instruction, showOriginal, getPosition, setPosition, travel } = openScene();
+  const { art, original, status, start, reset, instruction, showOriginal, getPosition, setPosition, animate, reducedMotion } = openScene();
   const robot = art.querySelector('.robot');
   const line = art.querySelector('polyline');
   const buttons = [...art.querySelectorAll('[data-waypoint]')];
@@ -52,6 +52,7 @@
     const points = [home, ...getRoute().map(name => nodes[name])];
     line.setAttribute('points', points.map(([x, y]) => `${x},${y}`).join(' '));
     setPosition(robot, home);
+    start.disabled = reset.disabled = route.length === 0;
   }
 
   buttons.forEach(button => button.addEventListener('click', () => {
@@ -63,36 +64,51 @@
     visited = false;
     renderRoute();
     status.textContent = route.length
-      ? `Точек в маршруте: ${route.length}. Нажми на пылесос, чтобы он поехал.`
+      ? `Точек в маршруте: ${route.length}. Теперь можно запустить пылесос`
       : instruction;
   }));
 
   async function drive() {
     if (running) return;
     if (!route.length) {
-      status.textContent = 'Сначала отметь хотя бы одну точку на полу.';
+      status.textContent = 'Сначала отметьте хотя бы одну точку на полу';
       return;
     }
     if (visited) renderRoute();
     running = true;
     [start, reset, robot, ...buttons].forEach(button => { button.disabled = true; });
-    status.textContent = 'Пылесос едет по маршруту и обходит мебель…';
-    const sequence = getRoute();
-    let next = 0;
-    for (const name of sequence) {
-      const from = getPosition(robot);
-      const destination = nodes[name];
-      await travel(robot, from, destination, Math.max(180, Math.hypot(destination[0] - from[0], destination[1] - from[1]) * 15));
-      setPosition(robot, destination);
-      if (route[next] === name) {
-        buttons.find(button => button.dataset.waypoint === name).classList.add('is-clean');
-        next++;
+    status.textContent = 'Пылесос едет по маршруту и обходит мебель';
+    const sequence = ['home', ...getRoute()];
+    let distance = 0;
+    const stops = sequence.map((name, index) => {
+      const current = nodes[name];
+      if (index) {
+        const previous = nodes[sequence[index - 1]];
+        distance += Math.hypot(current[0] - previous[0], current[1] - previous[1]);
       }
+      return { name, current, distance };
+    });
+    const duration = Math.max(550, distance * 19);
+    const visitedButtons = route.map(name => buttons.find(button => button.dataset.waypoint === name));
+    const timers = [];
+    if (!reducedMotion.matches) {
+      visitedButtons.forEach(button => {
+        const stop = stops.find(point => point.name === button.dataset.waypoint);
+        timers.push(setTimeout(() => button.classList.add('is-clean'), stop.distance / distance * duration));
+      });
     }
+    const motion = animate(robot, stops.map(({current: [x, y], distance: traveled}) => ({
+      transform: `translate(${x - home[0]}cqw, ${y - home[1]}cqw)`,
+      offset: traveled / distance
+    })), duration, 'linear');
+    await motion.finished;
+    timers.forEach(clearTimeout);
+    setPosition(robot, stops.at(-1).current);
+    visitedButtons.forEach(button => button.classList.add('is-clean'));
     running = false;
     visited = true;
     [start, reset, robot, ...buttons].forEach(button => { button.disabled = false; });
-    status.textContent = `Уборка закончена. Пылесос посетил все точки маршрута: ${route.length}.`;
+    status.textContent = `Уборка завершена. Посещено точек: ${route.length}`;
     BookProgress.complete(12);
   }
 

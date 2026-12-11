@@ -7,13 +7,14 @@
   <title>Тостер | Charmed Books</title>
   <link rel="icon" type="image/png" href="./assets/img/icon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/book-fonts.css">
 
   <link rel="stylesheet" href="./assets/main.css">
   <link rel="stylesheet" href="./assets/household.css">
+  <link rel="stylesheet" href="./assets/toast.css">
   <link rel="stylesheet" href="./assets/16.css">
+  <link rel="stylesheet" href="./assets/story-layout.css">
+  <link rel="stylesheet" href="./assets/activity-ui.css">
   <link rel="stylesheet" href="./assets/ui.css">
 
   <script>
@@ -52,29 +53,35 @@
         <div class="art modern-art">
           <img class="scene__img template-original" src="./assets/img/template/toaster-mode.jpg" alt="" draggable="false" data-initial>
           <img class="art-background" src="./assets/img/household/toaster-modern.webp" alt="Современный тостер на кухонной столешнице">
-          <div class="sprite toast-window" aria-hidden="true"><span class="toast" hidden></span></div>
-          <img class="toast-dog-carry" src="./assets/img/household/toast-dog.webp" draggable="false" alt="" hidden>
-          <button type="button" class="sprite art-button lever" aria-label="Нажать рычаг тостера"></button>
-          <button type="button" class="art-target toaster-mode" aria-controls="toaster-controls" aria-expanded="false">Выберите режим</button>
+          <div class="toast-window" aria-hidden="true"><span class="toast toast-image" hidden></span></div>
+          <div class="toast-dog-track" aria-hidden="true" hidden>
+            <div class="toast-dog-facing">
+              <div class="toast-dog-approach"></div>
+              <img class="toast-dog-carry" src="./assets/img/household/toast-dog.webp" draggable="false" alt="">
+            </div>
+          </div>
+          <button type="button" class="toaster-mode toaster-callout" aria-controls="toaster-controls">Выберите режим</button>
         </div>
         <div class="scene-panel">
-          <details class="scene-controls" id="toaster-controls">
-            <summary>Выбрать режим тостера</summary>
-            <div class="activity-controls">
-              <label>Хлеб <select id="bread"><option value="white">Белый</option><option value="rye">Ржаной</option><option value="frozen">Замороженный</option></select></label>
-              <label for="browning">Поджарка <output for="browning" id="level">3</output>
+          <h2>Режим тостера</h2>
+          <div class="scene-controls modern-controls" id="toaster-controls">
+            <label for="bread">Хлеб
+              <select id="bread"><option value="white">Белый</option><option value="rye">Ржаной</option><option value="frozen">Замороженный</option></select>
+            </label>
+            <label for="browning">
+              <span>Поджарка <output for="browning" id="level">3 / 5</output></span>
               <input type="range" min="1" max="5" value="3" id="browning">
-              </label>
-              <button type="button" data-start>Поджарить</button>
-            </div>
-          </details>
-          <p class="activity-status" role="status">Выбери хлеб и степень поджарки, затем запусти тостер.</p>
+            </label>
+            <button type="button" data-start>Поджарить хлеб</button>
+          </div>
+          <p class="activity-status" role="status">Выберите хлеб и степень поджарки</p>
         </div>
       </div>
     </section>
   </main>
 
   <script src="./assets/scene-tools.js"></script>
+  <script src="./assets/toast-motion.js"></script>
   <script src="./assets/page16.js"></script>
 </body>
 

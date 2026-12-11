@@ -40,23 +40,5 @@ const openScene = () => {
       { transform: `translate(${dx}px, ${dy}px)` }
     ], duration, 'ease-out').finished;
   }
-  const loadFrame = filename => {
-    const frame = new Image();
-    frame.src = "./assets/img/template/" + filename;
-    return frame.decode().then(() => frame.src);
-  };
-  return { activity, art, original, controls, status, start, reset, instruction, showOriginal, loadFrame, reducedMotion, wait, animate, getPosition, setPosition, travel };
+  return { activity, art, original, controls, status, start, reset, instruction, showOriginal, reducedMotion, wait, animate, getPosition, setPosition, travel };
 };
-
-function colorToast(toast, progress, bread = 'white') {
-  const shade = Math.max(0, Math.min(1, progress));
-  const base = bread === 'rye' ? 69 : 84;
-  toast.style.setProperty('--crumb', `hsl(${43 - shade * 21} 61% ${base - shade * 69}%)`);
-  toast.style.setProperty('--crust', `hsl(${27 - shade * 11} 57% ${43 - shade * 29}%)`);
-}
-
-function popToast(toast) {
-  toast.classList.remove('in-slot', 'is-flying');
-  void toast.offsetWidth;
-  toast.classList.add('is-flying');
-}

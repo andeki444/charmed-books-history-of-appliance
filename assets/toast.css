@@ -1,0 +1,54 @@
+/* Срез настоящего ломтика с тарелки на авторской иллюстрации. */
+.toast-image {
+  display: block;
+  aspect-ratio: 292 / 177;
+  background: url("./img/template/toaster-ready.jpg") 67.94% 65.06% / 657.53% 1084.75% no-repeat;
+  clip-path: polygon(6.51% 14.69%, 11.99% 3.39%, 17.47% 1.13%, 25% 1.13%, 38.7% 3.95%, 61.64% 6.21%,
+    82.88% 11.3%, 86.99% 16.95%, 89.38% 28.81%, 92.12% 58.19%, 96.92% 75.14%, 98.97% 85.88%,
+    97.26% 92.66%, 92.81% 97.74%, 85.62% 99.44%, 69.86% 99.44%, 45.89% 97.74%, 19.86% 96.61%,
+    12.33% 93.79%, 6.16% 87.01%, 2.74% 75.71%, 1.37% 59.32%, 1.03% 33.9%, 2.74% 20.9%);
+  filter: sepia(var(--toast-sepia, .25)) saturate(var(--toast-saturation, 1.07)) brightness(var(--toast-brightness, 1.12));
+}
+
+.toast-window {
+  position: absolute;
+  z-index: 4;
+  width: var(--toast-width);
+  height: 24cqw;
+  left: var(--toast-x);
+  top: calc(var(--toast-slot) - 24cqw);
+  translate: -50% 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.toast {
+  position: absolute;
+  width: var(--toast-width);
+  bottom: 0;
+  left: 0;
+}
+
+.toast.in-slot { transform: translateY(104%); }
+
+.toaster-callout {
+  position: absolute;
+  z-index: 10;
+  left: var(--callout-x);
+  top: var(--callout-y);
+  width: var(--callout-width);
+  height: var(--callout-height);
+  display: grid;
+  place-content: center;
+  min-height: 44px;
+  padding: 8px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  font: 600 clamp(.8125rem, 2.45cqw, 1.25rem)/1.16 "Inter", Arial, sans-serif;
+  text-wrap: balance;
+  cursor: pointer;
+}
+
+.toaster-callout:hover { text-decoration: underline; text-underline-offset: .22em; }

@@ -9,21 +9,24 @@
   buttons.forEach(button => button.addEventListener('click', () => {
     const distance = button.dataset.distance;
     buttons.forEach(control => { control.disabled = true; });
+    model.dataset.heating = distance;
     model.classList.add('heating');
-    status.textContent = `Нагревается ${distance === 'near' ? 'ближний' : 'дальний'} ломтик…`;
+    model.querySelector('.' + distance).classList.add('warmed');
+    status.textContent = `Нагревается ${distance === 'near' ? 'ближний' : 'дальний'} ломтик`;
     setTimeout(() => {
       warmed.add(distance);
       model.classList.remove('heating');
-      model.querySelector('.' + distance).classList.add('warmed');
       const remaining = buttons.find(control => !warmed.has(control.dataset.distance));
       if (remaining) {
         remaining.disabled = false;
+        buttons.forEach(control => control.classList.toggle('primary-action', control === remaining));
         remaining.focus({ preventScroll: true });
-        status.textContent = 'Первый ломтик готов. Подогрейте второй для сравнения.';
+        status.textContent = 'Подогрейте второй ломтик для сравнения';
       } else {
         reset.hidden = false;
         reset.focus({ preventScroll: true });
-        status.textContent = 'Ближний ломтик подрумянился сильнее. Можно вернуться в комнату.';
+        status.textContent = 'Ближний ломтик подрумянился сильнее';
+        buttons.forEach(control => { control.hidden = true; });
         BookProgress.complete(17);
       }
     }, reduced.matches ? 0 : 650);
@@ -31,9 +34,13 @@
 
   reset.addEventListener('click', () => {
     warmed.clear();
+    delete model.dataset.heating;
     model.querySelectorAll('.bread-sample').forEach(sample => sample.classList.remove('warmed'));
-    buttons.forEach(button => { button.disabled = false; });
-    status.textContent = 'Подогрейте оба ломтика и сравните цвет.';
+    buttons.forEach((button, index) => {
+      button.disabled = button.hidden = false;
+      button.classList.toggle('primary-action', index === 0);
+    });
+    status.textContent = 'Нагрейте оба ломтика и сравните результат';
     reset.hidden = true;
     buttons[0].focus({ preventScroll: true });
   });

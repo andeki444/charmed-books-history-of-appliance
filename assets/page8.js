@@ -1,76 +1,54 @@
-document.addEventListener('DOMContentLoaded', function () {
-  'use strict';
+document.addEventListener('DOMContentLoaded', () => {
+  const art = document.querySelector('.washer-art');
+  const drum = art.querySelector('.drum-laundry');
+  const hatch = document.getElementById('washer-shake-zone');
+  const bubble = document.getElementById('bubble-shake');
+  const start = document.getElementById('start-drum');
+  const status = document.getElementById('spin-status');
+  const actions = document.querySelector('.scene-end-actions');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let running = false;
+  let previousMotion;
+  let motionCount = 0;
+  let lastImpulse = -Infinity;
 
-  var socks1 = document.getElementById('socks-1');
-  var socks2 = document.getElementById('socks-2');
-  var socks3 = document.getElementById('socks-3');
-  var catSleep = document.getElementById('cat-sleep');
-  var catAwake = document.getElementById('cat-awake');
-  var bubbleShake = document.getElementById('bubble-shake');
-  var bubbleDone = document.getElementById('bubble-done');
-  var shakeZone = document.getElementById('washer-shake-zone');
-  var wrapper = document.getElementById('overflow-wrapper');
-
-  var spinProgress = 0;
-  var completed = false;
-  var angle = 0;
-
-  function addWashEnergy(amount) {
-    if (completed) return;
-    spinProgress = Math.min(100, spinProgress + amount);
-    angle += 35;
-
-    // Вращаем белье в барабане и переключаем 3 стадии пены
-    [socks1, socks2, socks3].forEach(function (s) {
-      if (s) s.style.transform = 'rotate(' + angle + 'deg)';
-    });
-
-    if (spinProgress > 30 && spinProgress < 75) {
-      socks1.style.opacity = '0';
-      socks2.style.opacity = '1';
-    } else if (spinProgress >= 75) {
-      socks2.style.opacity = '0';
-      socks3.style.opacity = '1';
-    }
-
-    if (spinProgress >= 100 && !completed) {
-      completed = true;
-      if (catSleep) catSleep.style.opacity = '0';
-      if (catAwake) catAwake.style.opacity = '1';
-      if (bubbleShake) bubbleShake.style.opacity = '0';
-      if (bubbleDone) bubbleDone.style.opacity = '1';
-
-      // Отмечаем главу "Стиральная машина" как пройденную для главной страницы
-      BookProgress.complete(8);
-
-      // Показываем финальные кнопки выбора: "Сделай сам" или "На главную"
-      var navBox = document.createElement('div');
-      navBox.style.cssText = 'position:absolute; bottom:4%; left:50%; transform:translateX(-50%); display:flex; gap:12px; z-index:30;';
-      navBox.innerHTML =
-        '<a href="./9.html" style="background:#0284c7; color:#fff; padding:10px 16px; border-radius:12px; text-decoration:none; font-family:Montserrat,sans-serif; font-size:13px; font-weight:600; white-space:nowrap;">🧪 Сделай сам!</a>' +
-        '<a href="./index.html" style="background:#16a34a; color:#fff; padding:10px 16px; border-radius:12px; text-decoration:none; font-family:Montserrat,sans-serif; font-size:13px; font-weight:600; white-space:nowrap;">🏠 На главную</a>';
-      wrapper.appendChild(navBox);
-    }
+  async function runWash() {
+    if (running) return;
+    running = true;
+    window.removeEventListener('devicemotion', checkShake);
+    start.disabled = hatch.disabled = true;
+    art.classList.add('is-washing');
+    status.textContent = 'Барабан вращается. В воде появляется пена';
+    const duration = reduced.matches ? 0 : 3200;
+    const phaseTwo = setTimeout(() => { art.dataset.phase = 'rinse'; }, duration * .63);
+    await drum.animate([
+      { transform: 'rotate(0deg)', easing: 'ease-in' },
+      { transform: 'rotate(115deg)', offset: .24, easing: 'linear' },
+      { transform: 'rotate(620deg)', offset: .78, easing: 'ease-out' },
+      { transform: 'rotate(720deg)' }
+    ], { duration }).finished;
+    clearTimeout(phaseTwo);
+    art.classList.replace('is-washing', 'wash-finished');
+    start.parentElement.hidden = true;
+    actions.hidden = false;
+    status.textContent = 'Носки выстираны';
+    BookProgress.complete(8);
   }
 
-  // 1. Тряска мышкой или клики на ноутбуке
-  if (shakeZone) {
-    shakeZone.addEventListener('mousemove', function () { addWashEnergy(1.8); });
-    shakeZone.addEventListener('click', function () { addWashEnergy(18); });
-  }
-  if (bubbleShake) {
-    bubbleShake.addEventListener('click', function () { addWashEnergy(20); });
+  function checkShake(event) {
+    const sample = event.acceleration?.x != null ? event.acceleration : event.accelerationIncludingGravity;
+    if (!sample) return;
+    const vector = [sample.x || 0, sample.y || 0, sample.z || 0];
+    const change = previousMotion ? Math.hypot(...vector.map((value, i) => value - previousMotion[i])) : 0;
+    previousMotion = vector;
+    if (change < 16) return;
+    const elapsed = event.timeStamp - lastImpulse;
+    if (elapsed < 100) return;
+    motionCount = elapsed > 650 ? 1 : motionCount + 1;
+    lastImpulse = event.timeStamp;
+    if (motionCount >= 3) runWash();
   }
 
-  // 2. Тряска смартфона/планшета через акселерометр
-  window.addEventListener('devicemotion', function (e) {
-    var acc = e.accelerationIncludingGravity;
-    if (!acc) return;
-    var total = Math.abs(acc.x || 0) + Math.abs(acc.y || 0);
-    if (total > 22) addWashEnergy(4);
-  });
-
-  window.addEventListener('keydown', function (e) {
-    if (e.key === 'r' || e.key === 'R' || e.key === 'к' || e.key === 'К') window.location.reload();
-  });
+  [hatch, bubble, start].forEach(target => target.addEventListener('click', runWash));
+  window.addEventListener('devicemotion', checkShake);
 });

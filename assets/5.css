@@ -1,106 +1,66 @@
-body, #content { background-color: #121212; }
-#textbox { align-items: flex-start; max-width: 620px; }
-#textbox h3 { color: #ffffff; font-family: "Montserrat", sans-serif; font-size: clamp(18px, 1.8vw, 26px); margin-bottom: 18px; }
-#textbox p { color: #d4d4d8; font-family: "Montserrat", sans-serif; font-size: clamp(12px, 1.0vw, 15px); line-height: 1.6; margin-bottom: 16px; }
-
-.diy-btn-home {
-  display: inline-block;
-  margin-top: 12px;
-  padding: 12px 20px;
-  background: #16a34a;
-  color: #ffffff;
-  text-decoration: none;
-  font-family: "Montserrat", sans-serif;
-  font-weight: 600;
-  font-size: 14px;
-  border-radius: 12px;
-}
-
-#diy-board {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 6%;
-  gap: 20px;
-  font-family: "Montserrat", sans-serif;
-}
-
-#diy-title {
-  color: #f8fafc;
-  font-size: clamp(13px, 1.1vw, 17px);
-  font-weight: 600;
-  text-align: center;
-}
+body, #content { background: #121212; }
+#textbox h3 { color: #fff; margin-bottom: 16px; }
+#textbox p { color: #d4d4d8; margin-bottom: 16px; }
 
 #vessel {
-  width: 55%;
-  height: 48%;
-  border: 4px solid #64748b;
-  border-top: none;
-  border-radius: 0 0 28px 28px;
-  background: rgba(255, 255, 255, 0.04);
-  display: flex;
-  flex-direction: column-reverse;
-  overflow: hidden;
   position: relative;
-  box-shadow: inset 0 0 25px rgba(56, 189, 248, 0.15);
+  width: min(80%, 420px);
+  aspect-ratio: 1.36;
+  overflow: hidden;
+  border: clamp(4px, 1.2cqw, 8px) solid #d5dbe5;
+  border-top: 0;
+  border-radius: 0 0 18% 18% / 0 0 24% 24%;
+  background: #102453;
+}
+#vessel::before {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  inset: 0 0 auto;
+  height: 8%;
+  border-bottom: 2px solid #d5dbe5;
+  border-radius: 50%;
+  pointer-events: none;
 }
 
-#layer-sand, #layer-water, #layer-food {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #ffffff;
-  font-weight: 600;
-  font-size: clamp(11px, 0.9vw, 14px);
+.vessel-layer {
+  position: absolute;
   opacity: 0;
-  transform: translateY(20px);
-  transition: all 0.4s ease;
+  transform: translateY(14%);
+  transition: opacity 240ms ease-out, transform 360ms ease-out;
 }
-
-#layer-sand { height: 28%; background: #b45309; }
-#layer-water { height: 36%; background: linear-gradient(180deg, #38bdf8, #0284c7); }
-#layer-food { height: 36%; background: rgba(34, 197, 94, 0.35); }
-
-.layer-shown {
-  opacity: 1 !important;
-  transform: translateY(0) !important;
+.vessel-layer.layer-shown { opacity: 1; transform: translateY(0); }
+#layer-sand {
+  inset: 54% 0 0;
+  background: radial-gradient(circle, #4c443c 0 1px, transparent 1.5px) 2px 3px / 8px 8px, #978674;
+  border-top: 2px solid #c8b49b;
 }
-
-#diy-steps {
+#layer-water {
+  inset: 28% 0 44%;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
+  justify-content: space-between;
+  align-items: end;
+  background: #284f90;
+  border-top: 2px solid #9ab9ef;
 }
-
-.step-btn {
-  padding: 10px 16px;
-  border-radius: 10px;
-  border: 1px solid #38bdf8;
-  background: #0369a1;
-  color: #ffffff;
-  font-family: "Montserrat", sans-serif;
-  font-weight: 600;
-  font-size: 12px;
-  cursor: pointer;
-  transition: all 0.2s ease;
+#layer-water img { width: 23%; height: auto; }
+#layer-water img:last-child { transform: scaleX(-1); }
+.inner-vessel {
+  position: absolute;
+  inset: 5% 22% 12%;
+  overflow: hidden;
+  background: #172f61;
+  border: clamp(3px, .75cqw, 5px) solid #bec7dc;
+  border-radius: 7% 7% 23% 23% / 10% 10% 27% 27%;
 }
-
-.step-btn:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-  border-color: #475569;
-  background: #1e293b;
+#layer-food { inset: auto 8% 7%; display: flex; gap: 5%; justify-content: center; align-items: end; }
+#layer-food span {
+  width: 23%;
+  aspect-ratio: .64;
+  border: 2px solid #f3f5f8;
+  border-radius: 18% 18% 10% 10%;
+  background: #b6c5dc;
+  box-shadow: inset 0 6px #849fca;
 }
-
-#diy-status {
-  color: #7dd3fc;
-  font-size: 13px;
-  font-weight: 600;
-}
+#layer-food span:first-child { aspect-ratio: .9; }
+#layer-food span:last-child { aspect-ratio: 1.1; background: #e0e5ef; }

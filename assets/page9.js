@@ -1,75 +1,59 @@
-/* ==========================================================================
-   page9.js — Логика конструктора «Сделай сам: Мини-стиральная машинка»
-   ========================================================================== */
-document.addEventListener('DOMContentLoaded', function () {
-  'use strict';
+document.addEventListener('DOMContentLoaded', () => {
+  const jar = document.getElementById('jar-container');
+  const lid = document.getElementById('jar-lid');
+  const water = document.getElementById('jar-water');
+  const socks = document.getElementById('jar-socks');
+  const foam = document.getElementById('jar-foam');
+  const status = document.getElementById('diy-washer-status');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const buttons = ['water', 'socks', 'shake', 'rinse'].map(name => document.getElementById('btn-' + name));
 
-  var jar = document.getElementById('jar-container');
-  var lid = document.getElementById('jar-lid');
-  var water = document.getElementById('jar-water');
-  var socks = document.getElementById('jar-socks');
-  var foam = document.getElementById('jar-foam');
-  var status = document.getElementById('diy-washer-status');
-
-  var btn1 = document.getElementById('btn-water');
-  var btn2 = document.getElementById('btn-socks');
-  var btn3 = document.getElementById('btn-shake');
-  var btn4 = document.getElementById('btn-rinse');
-
-  // Шаг 1: Налить воду и порошок
-  btn1.addEventListener('click', function () {
-    water.classList.add('filled');
-    btn1.disabled = true;
-    btn2.disabled = false;
-    status.textContent = 'Шаг 2: Положите внутрь носки и плотно закройте крышку';
-  });
-
-  // Шаг 2: Положить носки и закрыть крышку
-  btn2.addEventListener('click', function () {
-    socks.classList.add('dropped');
-    lid.classList.add('closed');
-    btn2.disabled = true;
-    btn3.disabled = false;
-    status.textContent = 'Шаг 3: Нажмите «Потрясти контейнер!», чтобы запустить стирку';
-  });
-
-  // Шаг 3: Встряска контейнера
-  btn3.addEventListener('click', function () {
-    btn3.disabled = true;
-    jar.classList.add('shaking');
-    foam.style.opacity = '1';
-    socks.style.transition = 'transform 0.15s linear';
-
-    var spin = setInterval(function () {
-      var r = Math.floor(Math.random() * 60) - 30;
-      socks.style.transform = 'translateY(10px) rotate(' + r + 'deg)';
-    }, 120);
-
-    setTimeout(function () {
-      clearInterval(spin);
-      jar.classList.remove('shaking');
-      socks.style.transform = 'translateY(15px) rotate(0deg)';
-      btn4.disabled = false;
-      status.textContent = 'Шаг 4: Отлично! Теперь замените воду для полоскания';
-    }, 1600);
-  });
-
-  // Шаг 4: Полоскание
-  btn4.addEventListener('click', function () {
-    btn4.disabled = true;
-    foam.style.opacity = '0';
-    water.classList.add('clean-rinse');
-    jar.classList.add('shaking');
-
-    setTimeout(function () {
-      jar.classList.remove('shaking');
-      socks.textContent = '🧦✨';
+  function advance(index, message) {
+    status.textContent = message;
+    const next = buttons[index + 1];
+    if (!next) {
+      buttons[index].closest('.diy-steps').hidden = true;
       BookProgress.complete(9);
-      status.textContent = '🎉 Готово! Мини-стиральная машинка выстирала и прополоскала вещи!';
-    }, 1100);
-  });
+      return;
+    }
+    next.disabled = false;
+    next.setAttribute('aria-current', 'step');
+    next.focus({ preventScroll: true });
+  }
 
-  window.addEventListener('keydown', function (e) {
-    if (e.key === 'r' || e.key === 'R' || e.key === 'к' || e.key === 'К') window.location.reload();
-  });
+  async function shake() {
+    jar.classList.add('shaking');
+    await new Promise(resolve => setTimeout(resolve, reduced.matches ? 0 : 1380));
+    jar.classList.remove('shaking');
+  }
+
+  const steps = [
+    () => {
+      water.classList.add('filled');
+      advance(0, 'Положите носки и закройте крышку');
+    },
+    () => {
+      socks.classList.add('dropped');
+      lid.classList.add('closed');
+      advance(1, 'Встряхните банку, чтобы постирать носки');
+    },
+    async () => {
+      status.textContent = 'Носки перемешиваются с мыльной водой';
+      foam.classList.add('visible');
+      await shake();
+      advance(2, 'Замените мыльную воду чистой и прополощите носки');
+    },
+    async () => {
+      status.textContent = 'Носки полощутся в чистой воде';
+      foam.classList.remove('visible');
+      water.classList.add('clean-rinse');
+      await shake();
+      advance(3, 'Носки выстираны и прополосканы');
+    }
+  ];
+  buttons.forEach((button, index) => button.addEventListener('click', () => {
+    button.disabled = true;
+    button.removeAttribute('aria-current');
+    steps[index]();
+  }));
 });

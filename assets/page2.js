@@ -1,95 +1,72 @@
-/* ==========================================================================
-   page2.js — Перетаскивание куска льда в погреб (Section 1)
-   ========================================================================== */
-document.addEventListener('DOMContentLoaded', function () {
-  'use strict';
+document.addEventListener('DOMContentLoaded', () => {
+  const ice = document.getElementById('ice');
+  const art = ice.closest('.art');
+  const dropZone = document.getElementById('drop-zone');
+  const hint = document.getElementById('ice-hint');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let drag;
 
-  var ice = document.getElementById('ice');
-  var wrapper = document.getElementById('overflow-wrapper');
-  var dropZone = document.getElementById('drop-zone');
-  var hint = document.getElementById('ice-hint');
+  const originalPosition = [.58, .22];
+  const iceSize = [.215, .245];
+  const targetCenter = [.55, .64];
+  const targetRadius = [.17, .18];
 
-  if (!ice || !wrapper) return;
-  ice.tabIndex = 0;
-  ice.setAttribute('role', 'button');
+  function placeIce(offsetX, offsetY) {
+    const before = ice.getBoundingClientRect();
+    ice.style.removeProperty('transform');
+    ice.classList.add('placed');
+    ice.disabled = true;
+    dropZone.classList.add('filled');
+    if (!reduced.matches && (offsetX || offsetY)) {
+      const after = ice.getBoundingClientRect();
+      ice.animate([
+        { transform: `translate(${before.left - after.left}px, ${before.top - after.top}px)` },
+        { transform: 'none' }
+      ], { duration: 200, easing: 'ease-out' });
+    }
+    hint.textContent = 'Лёд охлаждает продукты в погребе';
+    BookProgress.complete(2);
+  }
 
-  var isDragging = false;
-  var isPlaced = false;
-  var offsetX = 0;
-  var offsetY = 0;
-
-  function onPointerDown(e) {
-    if (isPlaced) return;
-    isDragging = true;
+  ice.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || !event.isPrimary || drag) return;
+    drag = {
+      id: event.pointerId, startX: event.clientX, startY: event.clientY,
+      width: art.clientWidth, height: art.clientHeight, dx: 0, dy: 0, inside: false
+    };
     ice.classList.add('dragging');
-    if (dropZone) dropZone.classList.add('highlight');
+    ice.setPointerCapture(event.pointerId);
+  });
 
-    var rect = ice.getBoundingClientRect();
-    var clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    var clientY = e.touches ? e.touches[0].clientY : e.clientY;
+  ice.addEventListener('pointermove', event => {
+    if (drag?.id !== event.pointerId) return;
+    const minX = -originalPosition[0] * drag.width;
+    const maxX = (1 - originalPosition[0] - iceSize[0]) * drag.width;
+    const minY = -originalPosition[1] * drag.height;
+    const maxY = (1 - originalPosition[1] - iceSize[1]) * drag.height;
+    drag.dx = Math.max(minX, Math.min(maxX, event.clientX - drag.startX));
+    drag.dy = Math.max(minY, Math.min(maxY, event.clientY - drag.startY));
+    const x = originalPosition[0] + iceSize[0] / 2 + drag.dx / drag.width;
+    const y = originalPosition[1] + iceSize[1] / 2 + drag.dy / drag.height;
+    drag.inside = Math.hypot((x - targetCenter[0]) / targetRadius[0], (y - targetCenter[1]) / targetRadius[1]) <= 1;
+    dropZone.classList.toggle('highlight', drag.inside);
+    ice.style.transform = `translate(${drag.dx}px, ${drag.dy}px)`;
+  });
 
-    offsetX = clientX - rect.left;
-    offsetY = clientY - rect.top;
-    e.preventDefault();
-  }
-
-  function onPointerMove(e) {
-    if (!isDragging || isPlaced) return;
-
-    var wrapRect = wrapper.getBoundingClientRect();
-    var clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    var clientY = e.touches ? e.touches[0].clientY : e.clientY;
-
-    var leftPx = clientX - wrapRect.left - offsetX;
-    var topPx = clientY - wrapRect.top - offsetY;
-
-    var leftPct = (leftPx / wrapRect.width) * 100;
-    var topPct = (topPx / wrapRect.height) * 100;
-
-    ice.style.left = Math.max(0, Math.min(80, leftPct)) + '%';
-    ice.style.top = Math.max(0, Math.min(80, topPct)) + '%';
-  }
-
-  function onPointerUp() {
-    if (!isDragging || isPlaced) return;
-    isDragging = false;
+  function stop(event) {
+    if (drag?.id !== event.pointerId) return;
+    const { inside, dx, dy } = drag;
+    drag = null;
     ice.classList.remove('dragging');
-    if (dropZone) dropZone.classList.remove('highlight');
-
-    var currentLeft = parseFloat(ice.style.left);
-    var currentTop = parseFloat(ice.style.top);
-
-    // Если лед поднесли близко к центру погреба (x: 32..60%, y: 36..68%)
-    if (currentLeft > 30 && currentLeft < 62 && currentTop > 35 && currentTop < 70) {
-      isPlaced = true;
-      BookProgress.complete(2);
-      ice.classList.add('placed');
-      if (hint) {
-        hint.textContent = 'Отлично! Продукты охлаждены и сохранят свежесть ❄️';
-        hint.classList.add('success');
-      }
+    dropZone.classList.remove('highlight');
+    if (event.type === 'pointerup' && inside) {
+      placeIce(dx, dy);
+    } else {
+      ice.style.removeProperty('transform');
+      if (event.type === 'pointerup') hint.textContent = 'Отпустите лёд, когда контур под ним станет сплошным';
     }
   }
 
-  ice.addEventListener('mousedown', onPointerDown);
-  window.addEventListener('mousemove', onPointerMove);
-  window.addEventListener('mouseup', onPointerUp);
-
-  ice.addEventListener('touchstart', onPointerDown, { passive: false });
-  window.addEventListener('touchmove', onPointerMove, { passive: false });
-  window.addEventListener('touchend', onPointerUp);
-  ice.addEventListener('keydown', function (event) {
-    if (isPlaced || (event.key !== 'Enter' && event.key !== ' ')) return;
-    event.preventDefault();
-    isDragging = true;
-    ice.style.left = '46%';
-    ice.style.top = '50%';
-    onPointerUp();
-  });
-  
-  window.addEventListener('keydown', function (e) {
-    if (e.key === 'r' || e.key === 'R' || e.key === 'к' || e.key === 'К') {
-      window.location.reload();
-    }
-  });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(name => ice.addEventListener(name, stop));
+  ice.addEventListener('click', event => { if (!ice.disabled && event.detail === 0) placeIce(0, 0); });
 });

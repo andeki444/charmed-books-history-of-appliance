@@ -7,12 +7,12 @@
   <title>История бытовой техники — Холодильник (Часть 3)</title>
   <link rel="icon" type="image/png" href="./assets/img/icon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/book-fonts.css">
 
   <link rel="stylesheet" href="./assets/main.css">
   <link rel="stylesheet" href="./assets/4.css">
+  <link rel="stylesheet" href="./assets/story-layout.css">
+  <link rel="stylesheet" href="./assets/activity-ui.css">
   <link rel="stylesheet" href="./assets/ui.css">
 
   <script>
@@ -53,8 +53,9 @@
     </section>
 
     <!-- ПРАВАЯ СТРАНИЦА: СЦЕНА СОВРЕМЕННОЙ КУХНИ -->
-    <div id="scene">
+    <div id="scene" class="activity">
       <div id="overflow-wrapper">
+        <div class="art">
         
         <!-- 1. Фон кухни (внутри холодильника сидит пингвин) -->
         <img class="scene__img" id="bg-kitchen" src="./assets/img/page-4/bg-kitchen.png" alt="Кухня">
@@ -74,7 +75,17 @@
         <img class="scene__img" id="cat-sit" src="./assets/img/page-4/cat-sit.png" alt="Сидящий кот">
         <img class="scene__img" id="cat-walk" src="./assets/img/page-4/cat-walk.png" alt="Идущий кот">
         <img class="scene__img" id="icecream" src="./assets/img/page-4/icecream.png" alt="Мороженое">
-
+        </div>
+        <div class="scene-panel">
+          <p id="fridge-status" class="activity-status" role="status">Нажмите на дверцу холодильника</p>
+          <div class="scene-controls">
+            <button type="button" class="primary-action" id="open-fridge">Открыть дверцу</button>
+          </div>
+          <div class="scene-end-actions" hidden>
+            <a class="scene-action primary-action" href="./5.html">Сделать мини-холодильник</a>
+            <a class="scene-action" href="./index.html">На главную</a>
+          </div>
+        </div>
       </div>
     </div>
 

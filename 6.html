@@ -7,12 +7,12 @@
   <title>История бытовой техники — Стиральная машина (Часть 1)</title>
   <link rel="icon" type="image/png" href="./assets/img/icon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/book-fonts.css">
 
   <link rel="stylesheet" href="./assets/main.css">
   <link rel="stylesheet" href="./assets/6.css">
+  <link rel="stylesheet" href="./assets/story-layout.css">
+  <link rel="stylesheet" href="./assets/activity-ui.css">
   <link rel="stylesheet" href="./assets/ui.css">
 
   <script>
@@ -57,22 +57,27 @@
     </section>
 
     <!-- ПРАВАЯ СТРАНИЦА: СЦЕНА -->
-    <div id="scene">
+    <div id="scene" class="activity">
       <div id="overflow-wrapper">
-        
-        <!-- 1. Начальная сцена у реки (бабл уже встроен в картинку bg-river.png) -->
-        <img class="scene__img" id="bg-river" src="./assets/img/page-6/bg-river.png" alt="Стирка у реки">
-        
-        <!-- Интерактивная зона клика поверх бабла и стиральной доски в руках женщины -->
-        <div id="board-hotspot" title="Нажмите на стиральную доску"></div>
-
-        <!-- 2. Крупный план доски (появляется после клика) -->
-        <div id="closeup-layer">
-          <img class="scene__img" id="bg-washboard" src="./assets/img/page-6/bg-washboard.png" alt="Стиральная доска">
-          <img class="scene__img autotrim" id="shirt" src="./assets/img/page-6/shirt.png" alt="Бельё">
-          <div id="wash-hint">Водите мышкой (или пальцем) влево-вправо, чтобы отстирать бельё! (0%)</div>
+        <div class="art">
+          <img class="scene__img" id="bg-river" src="./assets/img/page-6/bg-river.png" alt="Стирка у реки">
+          <button type="button" id="board-hotspot" aria-label="Рассмотреть стиральную доску"></button>
+          <div id="closeup-layer" inert>
+            <img class="scene__img" id="bg-washboard" src="./assets/img/page-6/bg-washboard.png" alt="Стиральная доска">
+            <button type="button" class="scene__img" id="shirt" aria-label="Потереть футболку">
+              <img src="./assets/img/page-6/shirt.png" alt="" draggable="false">
+            </button>
+          </div>
         </div>
-
+        <div class="scene-panel" id="washboard-panel">
+          <h2>Стирка на доске</h2>
+          <p id="wash-hint" class="activity-status" role="status">Рассмотрите стиральную доску у реки</p>
+          <progress id="wash-progress" class="activity-progress" max="100" value="0" aria-label="Ход ручной стирки" hidden></progress>
+          <div class="scene-controls">
+            <button type="button" id="show-washboard" class="primary-action">Рассмотреть доску</button>
+            <button type="button" id="rub-shirt" class="primary-action" hidden>Потереть футболку</button>
+          </div>
+        </div>
       </div>
     </div>
 

@@ -1,105 +1,39 @@
 /* ==========================================================================
-   page1.js — Авто-обрезка прозрачных полей PNG + интерактив комнаты
+   page1.js — Интерактив комнаты
    ========================================================================== */
 document.addEventListener('DOMContentLoaded', function () {
   'use strict';
 
-  // 1. Автоматическая обрезка пустых прозрачных полей вокруг объектов
-  function trimTransparentEdges(img) {
-    if (img.dataset.trimmed) return;
-    try {
-      var canvas = document.createElement('canvas');
-      var ctx = canvas.getContext('2d');
-      var w = img.naturalWidth;
-      var h = img.naturalHeight;
-      if (!w || !h) return;
-
-      canvas.width = w;
-      canvas.height = h;
-      ctx.drawImage(img, 0, 0);
-
-      var data = ctx.getImageData(0, 0, w, h).data;
-      var top = h, left = w, right = 0, bottom = 0;
-      var found = false;
-
-      for (var y = 0; y < h; y++) {
-        for (var x = 0; x < w; x++) {
-          var alpha = data[(y * w + x) * 4 + 3];
-          if (alpha > 10) {
-            if (x < left) left = x;
-            if (x > right) right = x;
-            if (y < top) top = y;
-            if (y > bottom) bottom = y;
-            found = true;
-          }
-        }
-      }
-
-      if (found && (left > 0 || top > 0 || right < w - 1 || bottom < h - 1)) {
-        var trimW = right - left + 1;
-        var trimH = bottom - top + 1;
-        var outCanvas = document.createElement('canvas');
-        outCanvas.width = trimW;
-        outCanvas.height = trimH;
-        outCanvas.getContext('2d').drawImage(canvas, left, top, trimW, trimH, 0, 0, trimW, trimH);
-        img.dataset.trimmed = 'true';
-        img.src = outCanvas.toDataURL('image/png');
-      }
-    } catch (e) {
-      // Если открыто через file:// и браузер блокирует Canvas CORS — оставляем как есть
-    }
-  }
-
-  var trimTargets = document.querySelectorAll('.autotrim');
-  trimTargets.forEach(function (img) {
-    if (img.complete && img.naturalWidth > 0) {
-      trimTransparentEdges(img);
-    } else {
-      img.addEventListener('load', function () {
-        trimTransparentEdges(img);
-      });
-    }
-  });
-
-  // 2. Переходы по клику на бытовую технику
-  var appliances = document.querySelectorAll('.appliance');
+  // Переходы по клику на бытовую технику
+  var cover = document.querySelector('.cover-art');
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var statusLabels = document.querySelectorAll('.appliance-status');
-  appliances.forEach(function (item) {
-    item.addEventListener('keydown', function (event) {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        item.click();
-      }
-    });
-    item.addEventListener('click', function () {
+  document.querySelectorAll('.appliance').forEach(function (item) {
+    item.addEventListener('click', function (event) {
       statusLabels.forEach(function (label) { label.classList.remove('visible'); });
-      var targetPage = item.dataset.page;
-      if (!targetPage) {
+      if (item.dataset.status) {
         document.getElementById(item.dataset.status).classList.add('visible');
         return;
       }
-      var scene = document.getElementById('scene');
+      if (reducedMotion.matches || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (cover.classList.contains('opening-story')) return;
 
-      // Плавное приближение (зум) и затемнение перед переходом в историю
-      item.style.filter = 'drop-shadow(0 0 25px #ffe600) brightness(1.2)';
-      if (scene) {
-        scene.style.transition = 'transform 0.55s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease';
-        scene.style.transform = 'scale(1.18)';
-        scene.style.opacity = '0';
-      }
-
+      cover.classList.add('opening-story');
       setTimeout(function () {
-        if (targetPage) {
-          window.location.href = './' + targetPage + '.html';
-        }
+        window.location.href = item.href;
       }, 500);
     });
   });
+  window.addEventListener('pageshow', function () {
+    cover.classList.remove('opening-story');
+  });
 
-  // 3. Интерактив кошки и собаки
+  // Интерактив кошки и собаки
   var cat = document.getElementById('cat');
   if (cat) {
     cat.addEventListener('click', function () {
+      if (reducedMotion.matches) return;
       cat.style.animation = 'none';
       cat.offsetHeight;
       cat.style.transform = 'translateY(-6px) rotate(-6deg)';
@@ -113,6 +47,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var dog = document.getElementById('dog');
   if (dog) {
     dog.addEventListener('click', function () {
+      if (reducedMotion.matches) return;
       dog.style.animation = 'none';
       dog.offsetHeight;
       dog.style.transform = 'scale(1.05)';
@@ -135,6 +70,14 @@ document.addEventListener('DOMContentLoaded', function () {
         badge.style.left = (100 * el.offsetLeft / el.parentElement.clientWidth) + '%';
         badge.style.top = (100 * el.offsetTop / el.parentElement.clientHeight) + '%';
         el.after(badge);
+
+        var shortcut = document.querySelector('.phone-stories [data-story="' + key + '"]');
+        if (shortcut) {
+          var status = document.createElement('span');
+          status.className = 'phone-story-status';
+          status.textContent = '✓ Изучено';
+          shortcut.appendChild(status);
+        }
       }
     }
   });

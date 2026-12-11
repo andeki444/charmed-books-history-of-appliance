@@ -7,12 +7,12 @@
   <title>История бытовой техники — Сделай сам: Мини-стиральная машинка</title>
   <link rel="icon" type="image/png" href="./assets/img/icon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/book-fonts.css">
 
   <link rel="stylesheet" href="./assets/main.css">
   <link rel="stylesheet" href="./assets/9.css">
+  <link rel="stylesheet" href="./assets/story-layout.css">
+  <link rel="stylesheet" href="./assets/activity-ui.css">
   <link rel="stylesheet" href="./assets/ui.css">
 
   <script>
@@ -39,7 +39,7 @@
     <section id="content">
       <div id="textbox">
         <div class="content-item">
-          <h3>"Сделай сам": Мини-стиральная машинка</h3>
+          <h3>«Сделай сам»: мини-стиральная машинка</h3>
           <p>
             <strong>Что понадобится:</strong><br>
             - Пластиковый контейнер с крышкой (или прочная банка с крышкой)<br>
@@ -55,37 +55,34 @@
             4. Для "полоскания" замени воду и повтори встряску.
           </p>
           <div class="diy-actions">
-            <a href="./index.html" class="diy-btn-home">🏠 Вернуться на главную и выбрать другую историю</a>
+            <a href="./index.html" class="diy-btn-home">Вернуться на главную и выбрать другую историю</a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ПРАВАЯ СТРАНИЦА: ИНТЕРАКТИВНЫЙ КОНСТРУКТОР -->
-    <div id="scene">
+    <div id="scene" class="activity">
       <div id="overflow-wrapper">
-        <div id="diy-washer-board">
-          <div id="diy-washer-title">Собери и испытай мини-стиралку:</div>
-
-          <!-- Контейнер / банка с крышкой -->
-          <div id="jar-container">
-            <div id="jar-lid">КРЫШКА ЗАКРЫТА</div>
+        <div class="art experiment-art washer-model">
+          <h2>Стирка в банке</h2>
+          <div id="jar-container" aria-hidden="true">
+            <div id="jar-lid"></div>
             <div id="jar-body">
-              <div id="jar-socks">🧦🧦</div>
-              <div id="jar-foam">🫧🫧🫧</div>
               <div id="jar-water"></div>
+              <img id="jar-socks" src="./assets/img/household/sock.webp" alt="">
+              <div id="jar-foam"><i></i><i></i><i></i><i></i><i></i></div>
             </div>
           </div>
-
-          <!-- Панель кнопок по шагам -->
-          <div id="diy-controls">
-            <button class="w-btn" id="btn-water">1. Налить воду + порошок</button>
-            <button class="w-btn" id="btn-socks" disabled>2. Положить носки и закрыть крышку</button>
-            <button class="w-btn" id="btn-shake" disabled>3. Потрясти контейнер!</button>
-            <button class="w-btn" id="btn-rinse" disabled>4. Сменить воду (Полоскание)</button>
-          </div>
-
-          <div id="diy-washer-status">Шаг 1: Налейте тёплую воду с порошком в контейнер</div>
+        </div>
+        <div class="scene-panel">
+          <p id="diy-washer-status" class="activity-status" role="status">Налейте воду и добавьте порошок</p>
+          <ol class="diy-steps">
+            <li><button type="button" id="btn-water" class="step-action" aria-current="step"><span class="step-number">01</span>Налить воду</button></li>
+            <li><button type="button" id="btn-socks" class="step-action" disabled><span class="step-number">02</span>Положить носки</button></li>
+            <li><button type="button" id="btn-shake" class="step-action" disabled><span class="step-number">03</span>Постирать</button></li>
+            <li><button type="button" id="btn-rinse" class="step-action" disabled><span class="step-number">04</span>Прополоскать</button></li>
+          </ol>
         </div>
       </div>
     </div>

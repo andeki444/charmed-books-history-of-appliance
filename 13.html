@@ -7,13 +7,13 @@
   <title>Пылесос | Charmed Books</title>
   <link rel="icon" type="image/png" href="./assets/img/icon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/book-fonts.css">
 
   <link rel="stylesheet" href="./assets/main.css">
   <link rel="stylesheet" href="./assets/household.css">
   <link rel="stylesheet" href="./assets/13.css">
+  <link rel="stylesheet" href="./assets/story-layout.css">
+  <link rel="stylesheet" href="./assets/activity-ui.css">
   <link rel="stylesheet" href="./assets/ui.css">
 
   <script>
@@ -38,13 +38,13 @@
     <section id="content">
       <div id="textbox">
         <div class="content-item">
-          <h3>&quot;Сделай сам&quot;: Пылесос</h3>
+          <h3>«Сделай сам»: пылесос</h3>
           <div>
             <p>Что понадобится:</p>
             <ul>
               <li>Пластиковая бутылка</li>
               <li>Трубочка</li>
-              <li>Чистый (!) носок</li>
+              <li>Чистый носок</li>
               <li>Бумажки</li>
               <li>Скотч</li>
             </ul>
@@ -62,17 +62,25 @@
         </div>
       </div>
     </section>
-    <section id="scene" aria-label="Опыт с фильтром">
-      <div id="overflow-wrapper" class="diy-experiment filter-experiment">
-        <h3>Как фильтр ловит мусор</h3>
-        <div class="filter-model" aria-hidden="true">
-          <div class="filter-neck"></div><div class="filter-mesh"></div>
-          <i class="paper-piece"></i><i class="paper-piece"></i><i class="paper-piece"></i>
+    <section id="scene" class="activity" aria-label="Опыт с фильтром">
+      <div id="overflow-wrapper">
+        <div class="art experiment-art filter-experiment">
+          <h2>Как фильтр задерживает мусор</h2>
+          <div class="filter-model" aria-hidden="true">
+            <div class="filter-bottle"><div class="filter-neck"></div></div>
+            <img class="filter-mesh" src="./assets/img/household/sock.webp" alt="">
+            <img class="paper-piece" src="./assets/img/household/paper.webp" alt="">
+            <img class="paper-piece" src="./assets/img/household/paper.webp" alt="">
+            <img class="paper-piece" src="./assets/img/household/paper.webp" alt="">
+          </div>
+          <p>Воздух проходит через ткань, бумага остаётся снаружи</p>
         </div>
-        <p id="filter-status" role="status">Установите фильтр на бутылку.</p>
-        <div class="diy-buttons">
-          <button type="button" id="filter-work">Установить фильтр</button>
-          <button type="button" id="filter-reset" hidden>Повторить</button>
+        <div class="scene-panel">
+          <p id="filter-status" class="activity-status" role="status">Наденьте фильтр на срез бутылки</p>
+          <div class="diy-buttons">
+            <button type="button" class="primary-action" id="filter-work">Установить фильтр</button>
+            <button type="button" id="filter-reset" hidden>Повторить</button>
+          </div>
         </div>
       </div>
     </section>

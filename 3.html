@@ -7,12 +7,12 @@
   <title>История бытовой техники — Холодильник (Часть 2)</title>
   <link rel="icon" type="image/png" href="./assets/img/icon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/book-fonts.css">
 
   <link rel="stylesheet" href="./assets/main.css">
   <link rel="stylesheet" href="./assets/3.css">
+  <link rel="stylesheet" href="./assets/story-layout.css">
+  <link rel="stylesheet" href="./assets/activity-ui.css">
   <link rel="stylesheet" href="./assets/ui.css">
 
   <script>
@@ -56,30 +56,37 @@
     </section>
 
     <!-- ПРАВАЯ СТРАНИЦА: СЦЕНА -->
-    <div id="scene">
+    <div id="scene" class="activity">
       <div id="overflow-wrapper">
-        
-        <!-- 1. Фон с портретом и ковром -->
-        <img class="scene__img" id="bg-room2" src="./assets/img/page-3/bg-room2.png" alt="Фон">
+        <div class="art">
+          <!-- 1. Фон с портретом и ковром -->
+          <img class="scene__img" id="bg-room2" src="./assets/img/page-3/bg-room2.png" alt="Фон">
 
-        <!-- 2. Слой снежинок и инея (появляется по мере охлаждения) -->
-        <img class="scene__img" id="snowflakes" src="./assets/img/page-3/snowflakes.png" alt="Снежинки">
+          <!-- 2. Слой снежинок и инея (появляется по мере охлаждения) -->
+          <img class="scene__img" id="snowflakes" src="./assets/img/page-3/snowflakes.png" alt="Снежинки">
 
-        <!-- 3. Белые волны холода -->
-        <img class="scene__img" id="waves" src="./assets/img/page-3/waves.png" alt="Волны холода">
+          <!-- 3. Белые волны холода -->
+          <img class="scene__img" id="waves" src="./assets/img/page-3/waves.png" alt="Волны холода">
 
-        <!-- 4. Ретро-холодильник и его трубка-змеевик -->
-        <img class="scene__img" id="old-fridge" src="./assets/img/page-3/old-fridge.png" alt="Холодильник">
-        <img class="scene__img" id="coil" src="./assets/img/page-3/coil.png" alt="Змеевик с хладагентом">
+          <!-- 4. Ретро-холодильник и его трубка-змеевик -->
+          <img class="scene__img" id="old-fridge" src="./assets/img/page-3/old-fridge.png" alt="Холодильник">
+          <img class="scene__img" id="coil" src="./assets/img/page-3/coil.png" alt="Змеевик с хладагентом">
 
-        <!-- 5. Собака (спокойная и обдуваемая холодом) -->
-        <img class="scene__img" id="dog-calm" src="./assets/img/page-3/dog-calm.png" alt="Собака">
-        <img class="scene__img" id="dog-wind" src="./assets/img/page-3/dog-wind.png" alt="Собака на ветру">
+          <!-- 5. Собака (спокойная и обдуваемая холодом) -->
+          <img class="scene__img" id="dog-calm" src="./assets/img/page-3/dog-calm.png" alt="Собака">
+          <img class="scene__img" id="dog-wind" src="./assets/img/page-3/dog-wind.png" alt="Собака на ветру">
 
-        <!-- 6. Бабл с призывом подуть и финальным сообщением -->
-        <img class="scene__img" id="bubble" src="./assets/img/page-3/bubble.png" alt="Подуйте в микрофон">
-        <div id="cool-bubble">«Хладагент испаряется — отбирая тепло!»</div>
-        <button id="enable-microphone" type="button">Включить микрофон</button>
+          <!-- 6. Подсказка на иллюстрации -->
+          <img class="scene__img" id="bubble" src="./assets/img/page-3/bubble.png" alt="Подуйте в микрофон">
+        </div>
+        <div class="scene-panel">
+          <p id="cooling-progress" class="activity-status" role="status">Охладите холодильник нажатием или подуйте в микрофон</p>
+          <progress id="cold-progress" class="activity-progress" max="100" value="0" aria-label="Охлаждение холодильника"></progress>
+          <div class="scene-controls cooling-controls">
+            <button id="boost-cooling" class="primary-action" type="button">Охладить нажатием</button>
+            <button id="enable-microphone" type="button">Включить микрофон</button>
+          </div>
+        </div>
 
       </div>
     </div>

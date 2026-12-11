@@ -1,32 +1,28 @@
-document.addEventListener('DOMContentLoaded', function () {
-  'use strict';
+document.addEventListener('DOMContentLoaded', () => {
+  const buttons = [...document.querySelectorAll('[data-step]')];
+  const layers = ['sand', 'water', 'food'].map(name => document.getElementById('layer-' + name));
+  const status = document.getElementById('diy-status');
+  const nextStatus = [
+    'Добавьте холодную воду и лёд',
+    'Поставьте продукты во внутреннюю камеру',
+    'Вода забирает тепло из внутренней камеры'
+  ];
 
-  var btn1 = document.querySelector('[data-step="1"]');
-  var btn2 = document.querySelector('[data-step="2"]');
-  var btn3 = document.querySelector('[data-step="3"]');
-  var sand = document.getElementById('layer-sand');
-  var water = document.getElementById('layer-water');
-  var food = document.getElementById('layer-food');
-  var status = document.getElementById('diy-status');
-
-  btn1.addEventListener('click', function () {
-    sand.classList.add('layer-shown');
-    btn1.disabled = true;
-    btn2.disabled = false;
-    status.textContent = 'Шаг 2 из 3: Заполните камеру льдом и холодной водой';
-  });
-
-  btn2.addEventListener('click', function () {
-    water.classList.add('layer-shown');
-    btn2.disabled = true;
-    btn3.disabled = false;
-    status.textContent = 'Шаг 3 из 3: Поместите продукты внутрь';
-  });
-
-  btn3.addEventListener('click', function () {
-    food.classList.add('layer-shown');
-    BookProgress.complete(5);
-    btn3.disabled = true;
-    status.textContent = '🎉 Готово! Мини-холодильник охлаждает без электричества!';
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      layers[index].classList.add('layer-shown');
+      button.disabled = true;
+      button.removeAttribute('aria-current');
+      status.textContent = nextStatus[index];
+      const next = buttons[index + 1];
+      if (!next) {
+        button.closest('.diy-steps').hidden = true;
+        BookProgress.complete(5);
+        return;
+      }
+      next.disabled = false;
+      next.setAttribute('aria-current', 'step');
+      next.focus({ preventScroll: true });
+    });
   });
 });

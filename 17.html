@@ -7,13 +7,14 @@
   <title>Мини-тостер из лампы | Charmed Books</title>
   <link rel="icon" type="image/png" href="./assets/img/icon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/book-fonts.css">
 
   <link rel="stylesheet" href="./assets/main.css">
   <link rel="stylesheet" href="./assets/household.css">
+  <link rel="stylesheet" href="./assets/toast.css">
   <link rel="stylesheet" href="./assets/17.css">
+  <link rel="stylesheet" href="./assets/story-layout.css">
+  <link rel="stylesheet" href="./assets/activity-ui.css">
   <link rel="stylesheet" href="./assets/ui.css">
 
   <script>
@@ -38,7 +39,7 @@
     <section id="content">
       <div id="textbox">
         <div class="content-item">
-          <h3>&quot;Сделай сам&quot;: Мини-тостер из лампы</h3>
+          <h3>«Сделай сам»: мини-тостер из лампы</h3>
           <div>
             <p>Что понадобится:</p>
             <ul>
@@ -56,19 +57,24 @@
         </div>
       </div>
     </section>
-    <section id="scene" aria-label="Опыт с нагреванием">
-      <div id="overflow-wrapper" class="diy-experiment heat-experiment">
-        <h3>Как расстояние влияет на нагрев</h3>
-        <div class="heat-model" aria-hidden="true">
-          <div class="heat-lamp"></div>
-          <span class="bread-sample near">Ближе</span>
-          <span class="bread-sample far">Дальше</span>
+    <section id="scene" class="activity" aria-label="Опыт с нагреванием">
+      <div id="overflow-wrapper">
+        <div class="art experiment-art heat-experiment">
+          <h2>Как расстояние влияет на нагрев</h2>
+          <div class="heat-model" aria-hidden="true">
+            <div class="heat-lamp"><span></span></div>
+            <i class="heat-waves"></i>
+            <div class="bread-sample near"><span class="toast-image"></span><span>Ближе</span></div>
+            <div class="bread-sample far"><span class="toast-image"></span><span>Дальше</span></div>
+          </div>
         </div>
-        <p id="heat-status" role="status">Подогрейте оба ломтика и сравните цвет.</p>
-        <div class="diy-buttons">
-          <button type="button" data-distance="near">Нагреть ближний</button>
-          <button type="button" data-distance="far">Нагреть дальний</button>
-          <button type="button" id="heat-reset" hidden>Повторить</button>
+        <div class="scene-panel">
+          <p id="heat-status" class="activity-status" role="status">Нагрейте оба ломтика и сравните результат</p>
+          <div class="diy-buttons">
+            <button type="button" class="primary-action" data-distance="near">Нагреть ближний</button>
+            <button type="button" data-distance="far">Нагреть дальний</button>
+            <button type="button" id="heat-reset" hidden>Повторить опыт</button>
+          </div>
         </div>
       </div>
     </section>

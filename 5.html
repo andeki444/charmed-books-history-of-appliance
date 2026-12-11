@@ -7,12 +7,12 @@
   <title>История бытовой техники — Сделай сам: Мини-холодильник</title>
   <link rel="icon" type="image/png" href="./assets/img/icon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/book-fonts.css">
 
   <link rel="stylesheet" href="./assets/main.css">
   <link rel="stylesheet" href="./assets/5.css">
+  <link rel="stylesheet" href="./assets/story-layout.css">
+  <link rel="stylesheet" href="./assets/activity-ui.css">
   <link rel="stylesheet" href="./assets/ui.css">
 
   <script>
@@ -39,7 +39,7 @@
     <section id="content">
       <div id="textbox">
         <div class="content-item">
-          <h3>«Сделай сам!» Мини-холодильник</h3>
+          <h3>«Сделай сам»: мини-холодильник</h3>
           <p>
             <strong>Что понадобится:</strong><br>
             • Большой пластиковый или глиняный контейнер<br>
@@ -54,33 +54,36 @@
             3. Положи внутрь продукты. Испаряясь, вода будет забирать тепло у внутренней камеры — точно как в настоящем холодильнике!
           </p>
           <div class="diy-actions">
-            <a href="./index.html" class="diy-btn-home">🏠 Вернуться в комнату к другой технике</a>
+            <a href="./index.html" class="diy-btn-home">Вернуться на главную и выбрать другую историю</a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ПРАВАЯ СТРАНИЦА: ИНТЕРАКТИВНЫЙ КОНСТРУКТОР -->
-    <div id="scene">
+    <div id="scene" class="activity">
       <div id="overflow-wrapper">
-        <div id="diy-board">
-          <div id="diy-title">Собери свой мини-холодильник (кликни по шагам по порядку):</div>
-
-          <!-- Визуальная колба-контейнер -->
+        <div class="art experiment-art fridge-model">
+          <h2>Холодильник в разрезе</h2>
           <div id="vessel">
-            <div id="layer-sand">Влажный слой</div>
-            <div id="layer-water">Холодная вода и лёд ❄️</div>
-            <div id="layer-food">🍎🥪 Продукты охлаждены!</div>
+            <div id="layer-sand" class="vessel-layer"></div>
+            <div id="layer-water" class="vessel-layer">
+              <img src="./assets/img/page-2/ice.png" alt="">
+              <img src="./assets/img/page-2/ice.png" alt="">
+            </div>
+            <div class="inner-vessel">
+              <div id="layer-food" class="vessel-layer"><span></span><span></span><span></span></div>
+            </div>
           </div>
-
-          <!-- Кнопки-ингредиенты конструктора -->
-          <div id="diy-steps">
-            <button class="step-btn" data-step="1">1. Добавить влажный слой</button>
-            <button class="step-btn" data-step="2" disabled>2. Засыпать лёд и воду</button>
-            <button class="step-btn" data-step="3" disabled>3. Положить продукты</button>
-          </div>
-
-          <div id="diy-status">Шаг 1 из 3: Подготовьте теплоизоляцию</div>
+          <p>Продукты охлаждаются во внутренней камере</p>
+        </div>
+        <div class="scene-panel">
+          <p id="diy-status" class="activity-status" role="status">Заполните зазор между стенками влажным песком</p>
+          <ol class="diy-steps">
+            <li><button type="button" class="step-action" data-step="1" aria-current="step"><span class="step-number">01</span>Добавить песок</button></li>
+            <li><button type="button" class="step-action" data-step="2" disabled><span class="step-number">02</span>Добавить лёд и воду</button></li>
+            <li><button type="button" class="step-action" data-step="3" disabled><span class="step-number">03</span>Положить продукты</button></li>
+          </ol>
         </div>
       </div>
     </div>

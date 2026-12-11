@@ -7,13 +7,13 @@
   <title>Пылесос | Charmed Books</title>
   <link rel="icon" type="image/png" href="./assets/img/icon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/book-fonts.css">
 
   <link rel="stylesheet" href="./assets/main.css">
   <link rel="stylesheet" href="./assets/household.css">
   <link rel="stylesheet" href="./assets/12.css">
+  <link rel="stylesheet" href="./assets/story-layout.css">
+  <link rel="stylesheet" href="./assets/activity-ui.css">
   <link rel="stylesheet" href="./assets/ui.css">
 
   <script>
@@ -62,11 +62,12 @@
           <button class="sprite art-button robot" type="button" aria-label="Запустить робот-пылесос" style="--x:60.4%;--y:63.5%;--w:7.4%"><img src="./assets/img/household/robot.webp" alt=""></button>
         </div>
         <div class="scene-panel">
-          <details class="scene-controls">
-            <summary>Проложить маршрут</summary>
-            <div class="activity-controls"><button type="button" data-start>Запустить пылесос</button><button type="button" data-reset>Очистить маршрут</button></div>
-          </details>
-          <p class="activity-status" role="status">Отметь точки на полу в нужном порядке, затем нажми на пылесос.</p>
+          <h2>Маршрут робота-пылесоса</h2>
+          <p class="activity-status" role="status">Отметьте точки на полу в том порядке, в котором робот должен их посетить</p>
+          <div class="scene-controls">
+            <button type="button" data-start disabled>Запустить пылесос</button>
+            <button type="button" data-reset disabled>Сбросить маршрут</button>
+          </div>
         </div>
       </div>
     </section>

@@ -1,65 +1,76 @@
-document.addEventListener('DOMContentLoaded', function () {
-  'use strict';
-
-  var washer = document.getElementById('thor-washer');
-  var bubble = document.getElementById('bubble-hold');
-  var status = document.getElementById('motor-status');
-  var waves = document.querySelectorAll('.thor-wave');
-
-  var holdProgress = 0;
-  var completed = false;
-  var holdTimer = null;
-
-  function startHold(e) {
-    if (e) e.preventDefault();
-    if (completed || holdTimer) return;
-
-    washer.classList.add('vibrating');
-    if (bubble) bubble.style.opacity = '0';
-    waves.forEach(function (w) { w.style.opacity = '1'; });
-
-    holdTimer = setInterval(function () {
-      holdProgress = Math.min(100, holdProgress + 4);
-      status.textContent = '⚡ Мотор вращает барабан... (' + holdProgress + '%)';
-
-      if (holdProgress >= 100 && !completed) {
-        completed = true;
-        clearInterval(holdTimer);
-        holdTimer = null;
-        washer.classList.remove('vibrating');
-        status.textContent = '✅ Стирка на моторе Thor завершена! Можете читать далее →';
-        BookProgress.complete(7);
-      }
-    }, 80);
-  }
+document.addEventListener('DOMContentLoaded', () => {
+  const art = document.querySelector('.thor-art');
+  const washer = document.getElementById('thor-washer');
+  const bubble = document.getElementById('bubble-hold');
+  const button = document.getElementById('hold-motor');
+  const status = document.getElementById('motor-status');
+  const progress = document.getElementById('motor-progress');
+  const runTime = 1900;
+  let held = 0;
+  let pressedAt = null;
+  let pointer = null;
+  let frame = 0;
 
   function stopHold() {
-    if (holdTimer) {
-      clearInterval(holdTimer);
-      holdTimer = null;
-    }
-    if (!completed) {
-      washer.classList.remove('vibrating');
-      waves.forEach(function (w) { w.style.opacity = '0'; });
-      status.textContent = 'Удерживайте машинку, чтобы досчитать до 100% (' + holdProgress + '%)';
+    if (pressedAt === null) return;
+    held = Math.min(runTime, held + performance.now() - pressedAt);
+    pressedAt = null;
+    pointer = null;
+    cancelAnimationFrame(frame);
+    art.classList.remove('motor-running');
+    progress.value = Math.floor(100 * held / runTime);
+
+    if (held >= runTime) {
+      art.classList.add('motor-finished');
+      button.disabled = true;
+      status.textContent = 'Мотор раскрутил барабан';
+      BookProgress.complete(7);
+    } else {
+      status.textContent = 'Продолжите удерживать кнопку';
     }
   }
 
-  [washer, bubble].forEach(function (el) {
-    if (!el) return;
-    el.addEventListener('mousedown', startHold);
-    el.addEventListener('touchstart', startHold, { passive: false });
-  });
-  washer.tabIndex = 0;
-  washer.setAttribute('role', 'button');
-  washer.addEventListener('keydown', function (event) {
-    if (event.key === 'Enter' || event.key === ' ') startHold(event);
+  function tick(now) {
+    const total = held + Math.max(0, now - pressedAt);
+    if (total >= runTime) {
+      stopHold();
+      return;
+    }
+    progress.value = Math.floor(100 * total / runTime);
+    frame = requestAnimationFrame(tick);
+  }
+
+  function startHold() {
+    if (pressedAt !== null || held >= runTime) return false;
+    pressedAt = performance.now();
+    status.textContent = 'Барабан набирает ход';
+    art.classList.add('motor-running');
+    frame = requestAnimationFrame(tick);
+    return true;
+  }
+
+  [washer, bubble, button].forEach(target => {
+    target.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0 || !startHold()) return;
+      pointer = event.pointerId;
+      target.setPointerCapture(pointer);
+    });
+    for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      target.addEventListener(name, event => {
+        if (pointer === event.pointerId) stopHold();
+      });
+    }
+    target.addEventListener('contextmenu', event => event.preventDefault());
   });
 
-  window.addEventListener('mouseup', stopHold);
-  window.addEventListener('touchend', stopHold);
-
-  window.addEventListener('keydown', function (e) {
-    if (e.key === 'r' || e.key === 'R' || e.key === 'к' || e.key === 'К') window.location.reload();
+  button.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    if (!event.repeat) startHold();
   });
+  button.addEventListener('keyup', event => {
+    if ((event.key === 'Enter' || event.key === ' ') && pointer === null) stopHold();
+  });
+  button.addEventListener('blur', () => { if (pointer === null) stopHold(); });
+  window.addEventListener('blur', stopHold);
 });

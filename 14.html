@@ -7,13 +7,13 @@
   <title>Тостер | Charmed Books</title>
   <link rel="icon" type="image/png" href="./assets/img/icon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/book-fonts.css">
 
   <link rel="stylesheet" href="./assets/main.css">
   <link rel="stylesheet" href="./assets/household.css">
   <link rel="stylesheet" href="./assets/14.css">
+  <link rel="stylesheet" href="./assets/story-layout.css">
+  <link rel="stylesheet" href="./assets/activity-ui.css">
   <link rel="stylesheet" href="./assets/ui.css">
 
   <script>
@@ -68,11 +68,9 @@
           <button class="sprite art-button slot socket" type="button" data-slot="bottom" aria-label="Розетка нижнего тостера" style="--x:54.8%;--y:72.4%"></button>
         </div>
         <div class="scene-panel">
-          <details class="scene-controls">
-            <summary>Подключить спирали</summary>
-            <div class="activity-controls"><button type="button" data-reset>Отключить спирали</button></div>
-          </details>
-          <p class="activity-status" role="status">Перетащи вилки к розеткам. Можно выбрать вилку, а затем розетку.</p>
+          <h2>Подключение спиралей</h2>
+          <p class="activity-status" role="status">Перетащите вилки к розеткам или нажмите на вилку, а затем на розетку</p>
+          <div class="scene-controls"><button type="button" data-reset>Отключить спирали</button></div>
         </div>
       </div>
     </section>

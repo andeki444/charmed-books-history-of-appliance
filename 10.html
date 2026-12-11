@@ -7,13 +7,13 @@
   <title>Пылесос | Charmed Books</title>
   <link rel="icon" type="image/png" href="./assets/img/icon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/book-fonts.css">
 
   <link rel="stylesheet" href="./assets/main.css">
   <link rel="stylesheet" href="./assets/household.css">
   <link rel="stylesheet" href="./assets/10.css">
+  <link rel="stylesheet" href="./assets/story-layout.css">
+  <link rel="stylesheet" href="./assets/activity-ui.css">
   <link rel="stylesheet" href="./assets/ui.css">
 
   <script>
@@ -65,11 +65,12 @@
           <img class="sprite litter" style="--x:75%;--y:85%;--w:25%" src="./assets/img/household/bag.webp" alt="">
         </div>
         <div class="scene-panel">
-          <details class="scene-controls" open>
-            <summary>Убрать мусор</summary>
-            <div class="activity-controls"><button type="button" data-start>Нажать на мехи</button><button type="button" data-reset hidden>Сначала</button></div>
-          </details>
-          <p class="activity-status" role="status">Нажми на пылесос, чтобы сжать мехи и собрать мусор.</p>
+          <h2>Пылесос с мехами</h2>
+          <p class="activity-status" role="status">Сожмите мехи, чтобы собрать мусор с ковра</p>
+          <div class="scene-controls">
+            <button type="button" data-start>Сжать мехи</button>
+            <button type="button" data-reset hidden>Повторить уборку</button>
+          </div>
         </div>
       </div>
     </section>

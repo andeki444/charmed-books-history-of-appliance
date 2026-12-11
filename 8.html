@@ -7,12 +7,12 @@
   <title>История бытовой техники — Стиральная машина (Часть 3)</title>
   <link rel="icon" type="image/png" href="./assets/img/icon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/book-fonts.css">
 
   <link rel="stylesheet" href="./assets/main.css">
   <link rel="stylesheet" href="./assets/8.css">
+  <link rel="stylesheet" href="./assets/story-layout.css">
+  <link rel="stylesheet" href="./assets/activity-ui.css">
   <link rel="stylesheet" href="./assets/ui.css">
 
   <script>
@@ -62,15 +62,18 @@
     </section>
 
     <!-- ПРАВАЯ СТРАНИЦА: СОВРЕМЕННАЯ ВАННАЯ С КОТОМ -->
-    <div id="scene">
+    <div id="scene" class="activity">
       <div id="overflow-wrapper">
-        
+        <div class="art washer-art">
         <img class="scene__img" id="bg-bathroom" src="./assets/img/page-8/bg-bathroom.png" alt="Ванная">
 
-        <!-- 3 фазы бултыхания носков в барабане -->
-        <img class="scene__img autotrim" id="socks-1" src="./assets/img/page-8/socks-1.png" alt="Носки 1">
-        <img class="scene__img autotrim" id="socks-2" src="./assets/img/page-8/socks-2.png" alt="Носки 2">
-        <img class="scene__img autotrim" id="socks-3" src="./assets/img/page-8/socks-3.png" alt="Носки 3">
+        <div class="washer-drum" aria-hidden="true">
+          <div class="drum-laundry">
+            <img id="socks-1" src="./assets/img/page-8/socks-1.png" alt="">
+            <img id="socks-2" src="./assets/img/page-8/socks-2.png" alt="">
+            <img id="socks-3" src="./assets/img/page-8/socks-3.png" alt="">
+          </div>
+        </div>
 
         <!-- Кот спящий и кот проснувшийся -->
         <img class="scene__img autotrim" id="cat-sleep" src="./assets/img/page-8/cat-sleep.png" alt="Спящий кот">
@@ -80,9 +83,19 @@
         <img class="scene__img autotrim" id="bubble-shake" src="./assets/img/page-8/bubble-shake.png" alt="Потрясите устройство">
         <img class="scene__img autotrim" id="bubble-done" src="./assets/img/page-8/bubble-done.png" alt="Носки постираны">
 
-        <!-- Невидимая интерактивная зона поверх машинки для тряски мышкой -->
-        <div id="washer-shake-zone" title="Трясите курсором или нажимайте, чтобы стирать!"></div>
-
+        <button id="washer-shake-zone" type="button" aria-label="Запустить стирку"></button>
+        </div>
+        <div class="scene-panel">
+          <h2>Стирка в барабане</h2>
+          <p id="spin-status" class="activity-status" role="status">Нажмите на люк, чтобы запустить стирку</p>
+          <div class="scene-controls">
+            <button type="button" class="primary-action" id="start-drum">Запустить стирку</button>
+          </div>
+          <div class="scene-end-actions" hidden>
+            <a class="scene-action primary-action" href="./9.html">Сделать мини-стиралку</a>
+            <a class="scene-action" href="./index.html">На главную</a>
+          </div>
+        </div>
       </div>
     </div>
 

@@ -1,122 +1,82 @@
-/* ==========================================================================
-   page3.js — Охлаждение холодильника от микрофона (или клика)
-   ========================================================================== */
-document.addEventListener('DOMContentLoaded', function () {
-  'use strict';
-
-  var coil = document.getElementById('coil');
-  var waves = document.getElementById('waves');
-  var snowflakes = document.getElementById('snowflakes');
-  var dogCalm = document.getElementById('dog-calm');
-  var dogWind = document.getElementById('dog-wind');
-  var bubble = document.getElementById('bubble');
-  var coolBubble = document.getElementById('cool-bubble');
-  var fridge = document.getElementById('old-fridge');
-
-  var coolingProgress = 0; // от 0 до 100
-  var micStarted = false;
-  var activeStream;
-  var microphone = document.getElementById('enable-microphone');
+document.addEventListener('DOMContentLoaded', () => {
+  const coil = document.getElementById('coil');
+  const waves = document.getElementById('waves');
+  const snow = document.getElementById('snowflakes');
+  const bubble = document.getElementById('bubble');
+  const fridge = document.getElementById('old-fridge');
+  const controls = document.querySelector('.cooling-controls');
+  const microphone = document.getElementById('enable-microphone');
+  const cooling = document.getElementById('boost-cooling');
+  const progress = document.getElementById('cold-progress');
+  const status = document.getElementById('cooling-progress');
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  let amount = 0;
+  let stream;
+  let context;
+  let frame = 0;
+  let announced = false;
 
   function stopMicrophone() {
-    activeStream?.getTracks().forEach(track => track.stop());
-    activeStream = null;
+    cancelAnimationFrame(frame);
+    stream?.getTracks().forEach(track => track.stop());
+    stream = null;
+    if (context && context.state !== 'closed') context.close();
+    context = null;
   }
 
-  function updateCoolingVisuals(progress) {
-    var ratio = Math.min(1, progress / 100);
-    if (ratio === 1) {
+  function cool(delta) {
+    if (amount >= 100) return;
+    amount = Math.min(100, amount + delta);
+    const ratio = amount / 100;
+    progress.value = Math.round(amount);
+    coil.style.filter = `brightness(${1 + ratio * .24}) saturate(${1 + ratio * .44})`;
+    waves.style.opacity = ratio;
+    snow.style.opacity = ratio;
+    if (ratio > .45) {
+      document.getElementById('dog-calm').style.opacity = '0';
+      document.getElementById('dog-wind').style.opacity = '1';
+      bubble.style.opacity = '0';
+    }
+    if (!announced) {
+      status.textContent = 'Температура внутри снижается';
+      announced = true;
+    }
+    if (amount === 100) {
       stopMicrophone();
-      microphone.hidden = true;
+      controls.hidden = true;
+      status.textContent = 'Хладагент испаряется и забирает тепло из камеры';
       BookProgress.complete(3);
     }
-
-    // Трубка начинает светиться синим
-    if (coil) {
-      coil.style.filter = 'drop-shadow(0 0 ' + Math.round(ratio * 14) + 'px #00a8ff) brightness(' + (1 + ratio * 0.3) + ')';
-    }
-
-    // Проявляются волны и снежинки
-    if (waves) {
-      waves.style.opacity = ratio.toFixed(2);
-      if (ratio > 0.3) waves.classList.add('active');
-    }
-    if (snowflakes) {
-      snowflakes.style.opacity = ratio.toFixed(2);
-    }
-
-    // Когда охлаждение > 45%, у собаки поднимаются уши и прячется стартовый бабл
-    if (ratio > 0.45) {
-      if (dogCalm) dogCalm.style.opacity = '0';
-      if (dogWind) dogWind.style.opacity = '1';
-      if (bubble) bubble.style.opacity = '0';
-    }
-
-    // Финальный бабл: «Хладагент испаряется — отбирая тепло!»
-    if (ratio >= 0.75 && coolBubble) {
-      coolBubble.classList.add('visible');
-    }
   }
 
-  // Запуск прослушивания микрофона
-  function initMicrophone() {
-    if (micStarted || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
-    micStarted = true;
+  const supported = Boolean(AudioContext && navigator.mediaDevices?.getUserMedia);
+  microphone.hidden = !supported;
+  if (!supported) status.textContent = 'Нажимайте на холодильник, чтобы охладить камеру';
 
-    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
-      activeStream = stream;
-      if (coolingProgress >= 100) { stopMicrophone(); return; }
-      microphone.textContent = 'Микрофон включён';
-      microphone.disabled = true;
-      var AudioContext = window.AudioContext || window.webkitAudioContext;
-      var audioCtx = new AudioContext();
-      var source = audioCtx.createMediaStreamSource(stream);
-      var analyser = audioCtx.createAnalyser();
-      analyser.fftSize = 256;
-      source.connect(analyser);
-
-      var data = new Uint8Array(analyser.frequencyBinCount);
-
-      function checkVolume() {
-        analyser.getByteFrequencyData(data);
-        var sum = 0;
-        for (var i = 0; i < data.length; i++) sum += data[i];
-        var avg = sum / data.length;
-
-        // Если дуют в микрофон (средняя громкость выше порога 18)
-        if (avg > 18 && coolingProgress < 100) {
-          coolingProgress = Math.min(100, coolingProgress + (avg / 14));
-          updateCoolingVisuals(coolingProgress);
-        }
-
-        if (coolingProgress < 100) {
-          requestAnimationFrame(checkVolume);
-        } else {
-          audioCtx.close();
-        }
+  microphone.addEventListener('click', async () => {
+    microphone.disabled = true;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (amount >= 100) { stopMicrophone(); return; }
+      context = new AudioContext();
+      const analyser = context.createAnalyser();
+      analyser.fftSize = 128;
+      context.createMediaStreamSource(stream).connect(analyser);
+      const samples = new Uint8Array(analyser.frequencyBinCount);
+      status.textContent = 'Подуйте в микрофон, чтобы охладить камеру';
+      function listen() {
+        analyser.getByteFrequencyData(samples);
+        const volume = samples.reduce((sum, value) => sum + value, 0) / samples.length;
+        if (volume > 18) cool(volume / 18);
+        if (amount < 100) frame = requestAnimationFrame(listen);
       }
-      requestAnimationFrame(checkVolume);
-    }).catch(function () {
+      frame = requestAnimationFrame(listen);
+    } catch {
       stopMicrophone();
-      microphone.textContent = 'Нажмите трижды на холодильник';
-    });
-  }
-
-  microphone.addEventListener('click', initMicrophone);
-  window.addEventListener('pagehide', stopMicrophone);
-
-  function boostCooling() {
-    if (coolingProgress >= 100) return;
-    coolingProgress = Math.min(100, coolingProgress + 35);
-    updateCoolingVisuals(coolingProgress);
-  }
-
-  if (bubble) bubble.addEventListener('click', boostCooling);
-  if (fridge) fridge.addEventListener('click', boostCooling);
-  
-  window.addEventListener('keydown', function (e) {
-    if (e.key === 'r' || e.key === 'R' || e.key === 'к' || e.key === 'К') {
-      window.location.reload();
+      microphone.hidden = true;
+      status.textContent = 'Микрофон недоступен. Охладите камеру нажатием';
     }
   });
+  [fridge, bubble, cooling].forEach(target => target.addEventListener('click', () => cool(35)));
+  window.addEventListener('pagehide', stopMicrophone);
 });

@@ -10,7 +10,7 @@
   user-select: none;
 }
 .part img { object-fit: contain; }
-.part[aria-pressed="true"] { filter: drop-shadow(0 0 4px var(--accent)); }
+.part[aria-pressed="true"] { outline: 1px solid var(--accent); outline-offset: 3px; }
 .part.dragging { z-index: 8; pointer-events: none; }
 .part.placed { z-index: 2; min-width: 0; min-height: 0; pointer-events: none; }
 .part.placed[data-piece="tube"] img { transform: rotate(40deg); }
@@ -38,6 +38,7 @@
   background: var(--accent);
   border-color: #101b32;
 }
+.slot.is-target { z-index: 6; }
 .slot:disabled { opacity: 0; pointer-events: none; }
 .wires path { fill: none; stroke: #ffe192; stroke-width: .52; opacity: 0; }
 .wires path.is-connected { opacity: 1; }

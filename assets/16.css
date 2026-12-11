@@ -1,70 +1,81 @@
-/* Страница 16. */
-
-.toast-window {
-  display: grid;
-  place-items: end center;
-  height: 23%;
-  overflow: hidden;
-  pointer-events: none;
-}
-.toast {
-  width: 52%;
-  aspect-ratio: 1.12;
-  display: block;
-  box-sizing: border-box;
-  border: min(5px, 0.85cqw) solid var(--crust, #916044);
-  border-radius: 40% 43% 15% 15% / 28% 28% 14% 14%;
-  background: radial-gradient(circle, #96491b45 12%, transparent 24%) 1px 1px / 9px 8px, var(--crumb, #f6dda3);
-}
-.toast-window .toast { transform: translateY(0); transition: transform 230ms ease-in; }
-.toast-window .toast.in-slot { transform: translateY(110%); }
-.toast-window .toast.is-flying { animation: pop-toast 450ms cubic-bezier(.18,.69,.31,1.07); }
-@keyframes pop-toast {
-  0% { transform: translateY(105%); }
-  65% { transform: translateY(-23%) rotate(-8deg); }
-  100% { transform: translateY(0); }
-}
-.lever {
-  --x: 29%;
-  --y: 47%;
-  --w: 44px;
-  height: 44px;
-  border-radius: 50%;
-}
-.lever:hover, .lever:focus-visible { box-shadow: inset 0 0 0 1px var(--accent); }
-
-.modern-art .toast-window { --x: 50%; --y: 31%; --w: 27%; }
-.modern-art .lever { --x: 65%; --y: 51%; }
-.modern-art .toast-window.is-popping { overflow: visible; }
-.toast-dog-carry {
-  position: absolute;
-  z-index: 10;
-  width: 55%;
-  left: 2%;
-  top: 54%;
-  pointer-events: none;
-}
-.art-target {
-  position: absolute;
-  z-index: 5;
-  top: var(--y);
-  left: var(--x);
-  width: var(--w);
-  height: var(--h);
-  min-height: 28px;
-  min-width: 28px;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
+.modern-art {
+  --toast-x: 50%;
+  --toast-slot: 42.6%;
+  --toast-width: 15cqw;
+  --toast-half-height: 4.55cqw;
 }
 
 .toaster-mode {
-  --x: 45%;
-  --y: 26.5%;
-  --w: 33%;
-  --h: 17%;
-  z-index: 10;
-  color: #fff;
-  font-size: clamp(.8rem, 1.15cqw, 1.65rem);
-  line-height: 1.15;
+  --callout-x: 61.5%;
+  --callout-y: 15.5%;
+  --callout-width: 34.5%;
+  --callout-height: 18%;
+}
+
+.modern-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+}
+.modern-controls label { display: grid; gap: 8px; color: var(--activity-muted); font-size: .875rem; }
+.modern-controls label span { display: flex; justify-content: space-between; gap: 4px; }
+.modern-controls output { color: var(--activity-text); white-space: nowrap; }
+.modern-controls input { width: 100%; height: 44px; margin: 0; accent-color: var(--activity-focus); }
+
+@media (max-width: 760px), (max-height: 500px) {
+  .modern-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+  .modern-controls [data-start] { grid-column: 1 / -1; justify-self: start; }
+}
+
+/* Обе позы привязаны к одной точке у пасти, в которой пёс подхватывает ломтик. */
+.toast-dog-track {
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+  pointer-events: none;
+}
+.toast-dog-facing {
+  position: absolute;
+  left: var(--toast-x);
+  top: calc(var(--toast-slot) - var(--toast-half-height));
+  width: 0;
+  height: 0;
+}
+.toast-dog-approach {
+  position: absolute;
+  left: -38cqw;
+  top: -10.5cqw;
+  width: 45cqw;
+  aspect-ratio: 900 / 477;
+  background: url("./img/template/toaster-dog-1.jpg") 4.41% 100% / 213.33% 402.52% no-repeat;
+  clip-path: polygon(.89% .42%, 2.22% 1.26%, 5.67% 8.6%, 9.78% 20.96%, 12.67% 29.77%, 16.33% 35.43%,
+    20.22% 42.35%, 25.22% 46.75%, 32.11% 48.85%, 53% 48.01%, 57.67% 45.49%, 62.78% 40.04%, 66.67% 36.27%,
+    70.11% 35.43%, 71.33% 27.67%, 72.56% 19.29%, 73.89% 13%, 76% 8.6%, 78.89% 7.34%, 82.78% 6.71%, 85.56% 8.6%,
+    86.89% 13%, 88.67% 20.75%, 89.44% 27.67%, 91.33% 32.49%, 93.11% 37.74%, 94.56% 51.78%, 95.78% 62.05%, 97.56% 68.13%,
+    99.33% 72.54%, 99.11% 75.26%, 96.67% 77.36%, 91.56% 74.84%, 89.67% 78.2%, 87.78% 83.65%, 86% 90.57%, 84.56% 100%,
+    8.11% 100%, 11.11% 91.82%, 12.89% 81.55%, 14.67% 71.28%, 16.78% 62.05%, 18.89% 55.14%, 19.22% 50.73%, 17.44% 46.75%,
+    13.89% 42.14%, 9.89% 33.12%, 7.33% 25.37%, 4% 14.47%, 1.22% 6.29%, .33% 2.1%);
+}
+.toast-dog-carry {
+  position: absolute;
+  left: -32.8cqw;
+  top: -17.8cqw;
+  width: 40cqw;
+  max-width: none;
+  opacity: 0;
+}
+.toast-dog-approach, .toast-dog-carry {
+  mask-image: linear-gradient(#000 84%, transparent);
+  transition: opacity 140ms ease-out;
+}
+.has-toast .toast-dog-approach { opacity: 0; }
+.has-toast .toast-dog-carry { opacity: 1; }
+
+.toast.carried {
+  z-index: 1;
+  top: 0;
+  bottom: auto;
+  translate: -50% -50%;
+  transform: translateY(1.6cqw) scale(.66) rotate(12deg);
 }

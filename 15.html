@@ -7,13 +7,14 @@
   <title>Тостер | Charmed Books</title>
   <link rel="icon" type="image/png" href="./assets/img/icon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/book-fonts.css">
 
   <link rel="stylesheet" href="./assets/main.css">
   <link rel="stylesheet" href="./assets/household.css">
+  <link rel="stylesheet" href="./assets/toast.css">
   <link rel="stylesheet" href="./assets/15.css">
+  <link rel="stylesheet" href="./assets/story-layout.css">
+  <link rel="stylesheet" href="./assets/activity-ui.css">
   <link rel="stylesheet" href="./assets/ui.css">
 
   <script>
@@ -51,25 +52,32 @@
       <div id="overflow-wrapper">
         <div class="art timer-art">
           <img class="scene__img template-original" src="./assets/img/template/toaster-time.jpg" alt="" draggable="false" data-initial>
-          <img class="art-background" src="./assets/img/template/toaster-ready.jpg" alt="Тостер с рычажком на кухонном столе">
-          <div class="sprite toast-window" aria-hidden="true"><span class="toast"></span></div>
-          <button type="button" class="sprite art-button lever" aria-label="Нажать рычаг тостера"></button>
+          <img class="art-background" src="./assets/img/household/toaster-timer.webp" alt="Тостер с рычажком на кухонном столе">
+          <div class="toast-window" aria-hidden="true"><span class="toast toast-image" hidden></span></div>
+          <button type="button" class="sprite art-button timer-lever" aria-label="Опустить рычаг тостера"></button>
+          <button type="button" class="timer-callout toaster-callout">Опустите рычаг</button>
         </div>
-        <div class="scene-panel">
-          <details class="scene-controls" open>
-            <summary>Поймать золотую корочку</summary>
-            <div class="activity-controls timer-controls">
-              <label>Поджарка <progress max="100" value="0" aria-label="Степень поджарки"></progress></label>
-              <button type="button" data-start>Начать</button><button type="button" data-stop disabled>Поднять тост</button>
+        <div class="scene-panel timer-panel">
+          <div class="timer-heading">
+            <h2>Таймер поджарки</h2>
+            <div class="scene-controls">
+              <button type="button" data-start>Опустить рычаг</button>
+              <button type="button" class="primary-action" data-stop hidden>Поднять тост</button>
             </div>
-          </details>
-          <p class="activity-status" role="status">Подними тост, когда полоска дойдёт до золотой зоны.</p>
+          </div>
+          <p class="activity-status" role="status">Опустите рычаг. Когда отметка войдёт в золотую зону, поднимите тост</p>
+          <div class="timer-scale">
+            <progress max="100" value="0" aria-label="Время поджарки"></progress>
+            <div class="timer-track" aria-hidden="true"><i></i></div>
+            <div class="timer-legend" aria-hidden="true"><span>Рано</span><span>Готово</span><span>Поздно</span></div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <script src="./assets/scene-tools.js"></script>
+  <script src="./assets/toast-motion.js"></script>
   <script src="./assets/page15.js"></script>
 </body>
 
